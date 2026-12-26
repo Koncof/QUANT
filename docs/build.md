@@ -2,12 +2,12 @@
 
 For the Linux build see [linux.md](linux.md).
 
-Install stable Rust with the MSVC toolchain, Visual Studio Build Tools with **Desktop development with C++**, and the Windows SDK. Use PowerShell from the project root. The GitHub repository contains the app, UI, native code, tests, and packaging scripts.
+Install stable Rust 1.98 or newer with the MSVC toolchain, Visual Studio Build Tools with **Desktop development with C++**, and the Windows SDK. Use PowerShell from the project root. The GitHub repository contains the app, UI, native code, tests, and packaging scripts.
 
 ## Compile from source
 
 ```powershell
-git clone https://github.com/noqter/QUANT.git
+git clone https://github.com/Koncof/QUANT.git
 Set-Location QUANT
 cargo check --locked --all-targets
 .\sestavit.ps1

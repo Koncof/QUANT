@@ -12,7 +12,7 @@ allows; see [Limits](#limits).
 
 Requirements:
 
-- stable Rust (edition 2024, Rust 1.85 or newer) with `cargo`
+- stable Rust (edition 2024, Rust 1.98 or newer) with `cargo`
 - a working X11 or Wayland session with OpenGL/EGL and `libxkbcommon`
   (standard `winit`/`glow` requirements; on Debian/Ubuntu:
   `libxkbcommon-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libx11-dev`)
@@ -32,7 +32,7 @@ application.
 
 ### AppImage
 
-Ready-made: [QUANT-Linux-x86_64.AppImage](https://github.com/noqter/QUANT/releases/latest/download/QUANT-Linux-x86_64.AppImage).
+Ready-made, the original QUANT without the QUANT-v2 changes: [QUANT-Linux-x86_64.AppImage](https://github.com/noqter/QUANT/releases/latest/download/QUANT-Linux-x86_64.AppImage).
 Make it executable with `chmod +x` and run it.
 
 [`packaging/linux/build-appimage.sh`](../packaging/linux/build-appimage.sh)

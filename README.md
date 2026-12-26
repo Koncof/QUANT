@@ -1,24 +1,28 @@
-<h1 align="center">QUANT</h1>
+<h1 align="center">QUANT-v2</h1>
 <p align="center">Record game clips, translate chat and connect your phone.<br><b>145 tools in one Windows app.</b><br>Linux beta available.<b></b></p>
 
+> [!IMPORTANT]
+> **This is QUANT-v2, a modified version of [QUANT](https://github.com/noqter/QUANT) 1.24.1 by noqter.** It is not an official release and it was made with the help of AI. It has 42 more tools with over 600 actions for documents, calculations, development and files.
+>
+> - **No ready-made download yet.** Build QUANT-v2 from source on [Linux](docs/linux.md#build) or [Windows](docs/build.md). The green button below downloads the original QUANT without these changes.
+> - **AI models are not included.** Remove background does not work until you download its model. See [AI models](#ai-models).
+> - **Tested on Linux (Fedora).** The Windows version compiles, but nobody has run it yet.
+> - **Updates come from the original QUANT.** On Windows, **Update now** installs the original app, not QUANT-v2.
+> - **Please do not report QUANT-v2 problems to noqter**, unless they also happen in the original QUANT. The report button in the Windows app opens the original project too.
+
+<p align="center"><img src="docs/quant-v2.png" alt="QUANT-v2 with the new Documents category" width="80%"></p>
+
 <p align="center">
-  <a href="https://github.com/noqter/QUANT/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/noqter/QUANT?style=flat-square&amp;label=Release&amp;labelColor=19191d&amp;color=60e5a0"></a>
+  <a href="https://github.com/noqter/QUANT/releases/latest"><img alt="Latest release of the original QUANT" src="https://img.shields.io/github/v/release/noqter/QUANT?style=flat-square&amp;label=Original%20QUANT&amp;labelColor=19191d&amp;color=60e5a0"></a>
   <img alt="Windows 10 and 11 x64" src="https://img.shields.io/badge/Windows_10_%2F_11-x64-79b8ff?style=flat-square&amp;labelColor=19191d">
   <img alt="Linux x64 beta" src="https://img.shields.io/badge/Linux-x64_beta-79b8ff?style=flat-square&amp;labelColor=19191d">
-  <a href="https://github.com/noqter/QUANT/releases"><img alt="Total release downloads" src="https://img.shields.io/github/downloads/noqter/QUANT/total?style=flat-square&amp;label=Downloads&amp;labelColor=19191d&amp;color=79b8ff"></a>
-  <img alt="README visits since the counter was added" src="https://hits.sh/github.com/noqter/QUANT.svg?style=flat-square&amp;label=Visits&amp;color=60e5a0&amp;labelColor=19191d">
 </p>
 
 <p align="center">
-  <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.exe"><img alt="Download QUANT for Windows" src="https://img.shields.io/badge/Download_QUANT-60e5a0?style=for-the-badge&amp;logo=github&amp;logoColor=101014"></a><br>
-  <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.msi">Offline installer</a> · <a href="https://github.com/noqter/QUANT/releases/latest">Release notes</a><br>
-  <a href="https://github.com/noqter/QUANT/archive/refs/heads/main.zip">Source ZIP</a> · <a href="docs/build.md">Build from source</a> · <a href="LICENSE">MIT license</a>
+  <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.exe"><img alt="Download the original QUANT for Windows" src="https://img.shields.io/badge/Download_original_QUANT-60e5a0?style=for-the-badge&amp;logo=github&amp;logoColor=101014"></a><br>
+  <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.msi">Original offline installer</a> · <a href="https://github.com/noqter/QUANT/releases/latest">Release notes</a><br>
+  <a href="https://github.com/Koncof/QUANT/archive/refs/heads/main.zip">QUANT-v2 source ZIP</a> · <a href="docs/build.md">Build from source</a> · <a href="LICENSE">MIT license</a>
 </p>
-
-> [!IMPORTANT]
-> **This is QUANT-v2, a modified version of [QUANT](https://github.com/noqter/QUANT) 1.24.1 by noqter.** It is not an official release. The download buttons above give you the original QUANT without these changes. To get QUANT-v2, build it from this source code. It was made with the help of AI and tested on Linux (Fedora). The Windows version compiles, but nobody has run it yet.
->
-> **AI models are not included.** Remove background does not work until you download its model. See [AI models](#ai-models) for the links and folders.
 
 ## AI models
 
@@ -130,14 +134,14 @@ Save any clips you want to keep, then select **Update now** when prompted. QUANT
 
 The Linux build is new and has mostly been tested on Arch, so expect rough edges and please report them. `quant-linux` has the same tools except Anti screen share, with native back-ends for PipeWire/PulseAudio, Wayland and X11.
 
-[Download the AppImage](https://github.com/noqter/QUANT/releases/latest/download/QUANT-Linux-x86_64.AppImage), then run:
+[Download the AppImage of the original QUANT](https://github.com/noqter/QUANT/releases/latest/download/QUANT-Linux-x86_64.AppImage), then run:
 
 ```sh
 chmod +x QUANT-Linux-x86_64.AppImage
 ./QUANT-Linux-x86_64.AppImage
 ```
 
-It needs `ffmpeg`, `yt-dlp` and `node` from your system for most tools. To build it yourself:
+It needs `ffmpeg`, `yt-dlp` and `node` from your system for most tools. To build QUANT-v2 yourself, you need Rust 1.98 or newer and the packages from the [Linux guide](docs/linux.md#build):
 
 ```sh
 cargo build --release --bin quant-linux
@@ -148,18 +152,18 @@ See the [Linux guide](docs/linux.md) for the AppImage, the system packages each 
 
 ## Source code
 
-QUANT is open source under the [MIT license](LICENSE). Download the [source ZIP](https://github.com/noqter/QUANT/archive/refs/heads/main.zip) or clone the repository.
+QUANT is open source under the [MIT license](LICENSE). Download the [QUANT-v2 source ZIP](https://github.com/Koncof/QUANT/archive/refs/heads/main.zip) or clone the repository.
 
 ```sh
-git clone https://github.com/noqter/QUANT.git
+git clone https://github.com/Koncof/QUANT.git
 ```
 
 The [Windows build guide](docs/build.md) covers compilation, testing and packaging. The app is in [src](src), the Windows capture and networking code in [src/native](src/native), and the interface resources and Node.js helpers in [ui](ui). Third-party components retain their [own licenses](THIRD_PARTY.md).
 
-[Czech guide](docs/guide-cs.md) · [MCP setup](docs/mcp.md) · [Report an issue](https://github.com/noqter/QUANT/issues)
+[Czech guide](docs/guide-cs.md) · [MCP setup](docs/mcp.md) · [Report an issue in the original QUANT](https://github.com/noqter/QUANT/issues)
 
 Some tools depend on Windows media features, drivers or external services.
 
 ---
 
-<p align="center"><a href="https://github.com/topics/windows-tools">#windows-tools</a> &nbsp; <a href="https://github.com/topics/screen-recorder">#screen-recorder</a> &nbsp; <a href="https://github.com/topics/game-clips">#game-clips</a> &nbsp; <a href="https://github.com/topics/ocr">#ocr</a> &nbsp; <a href="https://github.com/topics/screen-translator">#screen-translator</a> &nbsp; <a href="https://github.com/topics/audio-mixer">#audio-mixer</a> &nbsp; <a href="https://github.com/topics/video-converter">#video-converter</a> &nbsp; <a href="https://github.com/topics/disk-space-analyzer">#disk-space-analyzer</a></p>
+<p align="center"><a href="https://github.com/topics/windows-tools">#windows-tools</a> &nbsp; <a href="https://github.com/topics/screen-recorder">#screen-recorder</a> &nbsp; <a href="https://github.com/topics/game-clips">#game-clips</a> &nbsp; <a href="https://github.com/topics/ocr">#ocr</a> &nbsp; <a href="https://github.com/topics/screen-translator">#screen-translator</a> &nbsp; <a href="https://github.com/topics/audio-mixer">#audio-mixer</a> &nbsp; <a href="https://github.com/topics/video-converter">#video-converter</a></p>
