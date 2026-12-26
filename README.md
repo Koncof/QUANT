@@ -15,6 +15,38 @@
   <a href="https://github.com/noqter/QUANT/archive/refs/heads/main.zip">Source ZIP</a> · <a href="docs/build.md">Build from source</a> · <a href="LICENSE">MIT license</a>
 </p>
 
+> [!IMPORTANT]
+> **This is QUANT-v2, a modified version of [QUANT](https://github.com/noqter/QUANT) 1.24.1 by noqter.** It is not an official release. The download buttons above give you the original QUANT without these changes. To get QUANT-v2, build it from this source code. It was made with the help of AI and tested on Linux (Fedora). The Windows version compiles, but nobody has run it yet.
+>
+> **AI models are not included.** Remove background does not work until you download its model. See [AI models](#ai-models) for the links and folders.
+
+## AI models
+
+| Used by | What you need | Size | License | How to get it |
+| --- | --- | --- | --- | --- |
+| Remove background | `u2netp.onnx`, a small version of [U-2-Net](https://github.com/xuebinqin/U-2-Net) | 4.6 MB | Apache-2.0 | [Download from rembg](https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx) |
+| Remove background, Voice Split | ONNX Runtime 1.20.1, the library that runs the models | 6 MB (Linux), 66 MB (Windows) | MIT | [Linux](https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-linux-x64-1.20.1.tgz) · [Windows](https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-win-x64-1.20.1.zip) |
+| Voice Split | [Spleeter](https://github.com/deezer/spleeter) | about 49 MB | MIT | QUANT downloads it on first use |
+
+These are the recommended models, the same ones the original QUANT uses. They are small and need no special graphics card. Speed on older computers has not been measured. AI Voice Changer can also connect to your own w-okada server, which you set up separately.
+
+**Windows:** put `u2netp.onnx` and `onnxruntime.dll` (from the `lib` folder of the ZIP) into the `tools` folder next to `QUANT.exe`. If you build QUANT-v2 yourself and have the original QUANT 1.24.1 installed, this copies all its runtime files, including both of these, into the project:
+
+```powershell
+.\restore-tools.ps1 -Installed
+```
+
+**Linux:** when you run it from the project folder, put `u2netp.onnx` and `libonnxruntime.so` into `tools` there. When installed elsewhere, use `~/.local/share/QUANT/tools`:
+
+```sh
+mkdir -p ~/.local/share/QUANT/tools
+cd ~/.local/share/QUANT/tools
+curl -fLO https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+curl -fL https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-linux-x64-1.20.1.tgz | tar xzO onnxruntime-linux-x64-1.20.1/lib/libonnxruntime.so.1.20.1 > libonnxruntime.so
+```
+
+QUANT-v2 is under the same [MIT license](LICENSE) as QUANT. The models and libraries keep their own licenses, listed in the table and in [THIRD_PARTY.md](THIRD_PARTY.md).
+
 ## One app, two layouts
 
 Press <kbd>Ctrl</kbd> + <kbd>M</kbd> to switch at any time. Both layouts include all 145 tools.
