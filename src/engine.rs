@@ -921,8 +921,103 @@ fn download_lines() {
     assert_eq!(percent_line("QUANT:  N/A"), None);
     assert_eq!(percent_line("other 23%"), None);
 }
+/// Fedora's FFmpeg has no H.264 encoder. Its video tools then write AV1, or
+/// MPEG-4 and FLV1 in containers without AV1.
+fn without_x264(args: &[std::ffi::OsString]) -> Vec<std::ffi::OsString> {
+    let ext = args
+        .last()
+        .and_then(|p| Path::new(p).extension())
+        .map(|e| e.to_string_lossy().to_lowercase())
+        .unwrap_or_default();
+    let old = match ext.as_str() {
+        "mov" | "ts" => Some("mpeg4"),
+        "flv" => Some("flv"),
+        _ => None,
+    };
+    let mut out: Vec<std::ffi::OsString> = Vec::with_capacity(args.len() + 4);
+    let mut i = 0;
+    while i < args.len() {
+        let next = args.get(i + 1).and_then(|v| v.to_str()).unwrap_or_default();
+        match args[i].to_str().unwrap_or_default() {
+            "-c:v" if next == "libx264" => {
+                out.extend(["-c:v".into(), old.unwrap_or("libsvtav1").into()]);
+                if !args.iter().any(|a| a == "-pix_fmt") {
+                    out.extend(["-pix_fmt".into(), "yuv420p".into()]);
+                }
+            }
+            "-preset" if old.is_none() => out.extend(["-preset".into(), "9".into()]),
+            // The two scales differ: x264 23 looks about like AV1 35.
+            "-crf" => {
+                let crf = next.parse::<u32>().unwrap_or(23);
+                if old.is_some() {
+                    out.extend(["-q:v".into(), (crf / 6).clamp(2, 9).to_string().into()]);
+                } else {
+                    out.extend(["-crf".into(), (crf + 12).min(60).to_string().into()]);
+                }
+            }
+            "-preset" | "-pass" | "-passlogfile" => {}
+            _ => {
+                out.push(args[i].clone());
+                i += 1;
+                continue;
+            }
+        }
+        i += 2;
+    }
+    out
+}
+
+/// Keeps the command as it is when this FFmpeg can encode H.264.
+pub fn h264(cmd: Command) -> Command {
+    static X264: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if !cmd.get_args().any(|a| a == "libx264") {
+        return cmd;
+    }
+    let ready = *X264.get_or_init(|| {
+        hidden(Command::new(cmd.get_program()))
+            .args(["-hide_banner", "-h", "encoder=libx264"])
+            .output()
+            .map_or(true, |o| {
+                String::from_utf8_lossy(&o.stdout).contains("Encoder libx264")
+            })
+    });
+    if ready {
+        return cmd;
+    }
+    let args: Vec<_> = cmd.get_args().map(Into::into).collect();
+    let mut new = Command::new(cmd.get_program());
+    new.args(without_x264(&args));
+    if let Some(dir) = cmd.get_current_dir() {
+        new.current_dir(dir);
+    }
+    new.envs(cmd.get_envs().filter_map(|(k, v)| Some((k, v?))));
+    new
+}
+
+#[test]
+fn av1_replaces_missing_x264() {
+    let turn = |s: &str| {
+        let args: Vec<_> = s.split(' ').map(Into::into).collect();
+        let out = without_x264(&args);
+        out.iter().map(|a| a.to_string_lossy()).collect::<Vec<_>>().join(" ")
+    };
+    assert_eq!(
+        turn("-i a.mov -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -c:a aac o.mp4"),
+        "-i a.mov -c:v libsvtav1 -preset 9 -crf 35 -pix_fmt yuv420p -c:a aac o.mp4"
+    );
+    assert_eq!(
+        turn("-i a.mp4 -c:v libx264 -preset veryfast -crf 21 -c:a aac o.mov"),
+        "-i a.mp4 -c:v mpeg4 -pix_fmt yuv420p -q:v 3 -c:a aac o.mov"
+    );
+    assert_eq!(
+        turn("-c:v libx264 -pix_fmt yuv420p -b:v 900000 -pass 2 -passlogfile fit o.mp4"),
+        "-c:v libsvtav1 -pix_fmt yuv420p -b:v 900000 o.mp4"
+    );
+}
+
 pub(crate) fn run(cmd: Command, dir: &Path, cancel: &AtomicBool) -> Result<()> {
     check(cancel)?;
+    let cmd = h264(cmd);
     let log = dir.join("stderr.log");
     let report = Path::new(cmd.get_program())
         .file_name()

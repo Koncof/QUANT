@@ -373,7 +373,9 @@ impl Engine {
             Backend::X11 => ("ffmpeg", x11_args(&s, replay, &out)),
         };
         let mut cmd = engine::hidden(Command::new(engine::tool(program)));
-        cmd.args(args).stdout(Stdio::piped()).stderr(Stdio::piped());
+        cmd.args(args);
+        let mut cmd = engine::h264(cmd);
+        cmd.stdout(Stdio::piped()).stderr(Stdio::piped());
         // If QUANT crashes the kernel asks the recorder to finish. This thread
         // lives as long as the app, which PR_SET_PDEATHSIG depends on.
         // SAFETY: prctl is async-signal-safe.

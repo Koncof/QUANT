@@ -131,7 +131,8 @@ mod tests {
             let info: serde_json::Value = serde_json::from_slice(&probe.stdout).unwrap();
             let streams = &info["streams"];
             if crate::extras::VIDEO.contains(&kind) {
-                assert_eq!(streams[0]["codec_name"], "h264");
+                // FFmpeg on Fedora has no H.264, the video is AV1 there.
+                assert!(matches!(streams[0]["codec_name"].as_str(), Some("h264" | "av1")), "{streams}");
                 assert_eq!(streams[1]["codec_name"], "aac");
                 match kind {
                     "turn" => assert_eq!(streams[0]["width"], 240),
