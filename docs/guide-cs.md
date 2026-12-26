@@ -7,6 +7,14 @@ QUANT je sada 145 nástrojů pro Windows x64. Spusť **QUANT.exe** vedle složky
 >
 > **AI modely nejsou součástí.** Pro odstranění pozadí si stáhni `u2netp.onnx` a ONNX Runtime 1.20.1. Na Windows patří `u2netp.onnx` a `onnxruntime.dll` do složky `tools` vedle `QUANT.exe`, na Linuxu `u2netp.onnx` a `libonnxruntime.so` do `~/.local/share/QUANT/tools`. Model pro Voice Split si QUANT stáhne sám. Odkazy, velikosti a licence jsou v [README](../README.md#ai-models).
 
+## Instalace pomocí AI
+
+Nechceš nic dělat ručně? Vlož do [Claude Code](https://claude.com/claude-code) nebo jiné AI, která umí spouštět příkazy v počítači, tento text:
+
+```text
+Nainstaluj mi QUANT-v2 z https://github.com/Koncof/QUANT. Postupuj přesně podle promptu v části "Install with AI" v souboru README.md v tom repozitáři a dodrž i jeho pravidla. Nejsem programátor, mluv na mě česky a jednoduše. Než něco stáhneš nebo nainstaluješ, řekni mi co, jak je to velké a kam to dáš, a počkej na můj souhlas.
+```
+
 ## Stažení
 
 Z [veřejného vydání](https://github.com/noqter/QUANT/releases/latest) si stáhni **QUANT-Setup.exe** nebo offline instalátor **QUANT-Setup.msi**. [Zdrojový kód QUANT-v2](https://github.com/Koncof/QUANT) je dostupný pod [licencí MIT](../LICENSE). Archiv zdrojů neobsahuje binární nástroje. Sestavení popisuje oddíl [Vývoj](#vývoj).

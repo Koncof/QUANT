@@ -4,7 +4,7 @@
 > [!IMPORTANT]
 > **This is QUANT-v2, a modified version of [QUANT](https://github.com/noqter/QUANT) 1.24.1 by noqter.** It is not an official release and it was made with the help of AI. It has 42 more tools with over 600 actions for documents, calculations, development and files.
 >
-> - **No ready-made download yet.** Build QUANT-v2 from source on [Linux](docs/linux.md#build) or [Windows](docs/build.md). The green button below downloads the original QUANT without these changes.
+> - **No ready-made download yet.** Build QUANT-v2 from source on [Linux](docs/linux.md#build) or [Windows](docs/build.md), or [let an AI assistant install it](#install-with-ai). The green button below downloads the original QUANT without these changes.
 > - **AI models are not included.** Remove background does not work until you download its model. See [AI models](#ai-models).
 > - **Tested on Linux (Fedora).** The Windows version compiles, but nobody has run it yet.
 > - **Updates come from the original QUANT.** On Windows, **Update now** installs the original app, not QUANT-v2.
@@ -23,6 +23,44 @@
   <a href="https://github.com/noqter/QUANT/releases/latest/download/QUANT-Setup.msi">Original offline installer</a> · <a href="https://github.com/noqter/QUANT/releases/latest">Release notes</a><br>
   <a href="https://github.com/Koncof/QUANT/archive/refs/heads/main.zip">QUANT-v2 source ZIP</a> · <a href="docs/build.md">Build from source</a> · <a href="LICENSE">MIT license</a>
 </p>
+
+## Install with AI
+
+Don't want to do it by hand? Copy this prompt into [Claude Code](https://claude.com/claude-code) or another AI assistant that can run commands on your computer. It asks you before it installs anything.
+
+```text
+Install QUANT-v2 on my computer from https://github.com/Koncof/QUANT. I am not a programmer, so explain each step in simple words and reply in my language.
+
+Rules:
+- Before you start, tell me what you will download, how big it is and where you will put it. Wait for my OK.
+- Ask me before every command that needs administrator rights (sudo). I type my password myself.
+- Do not delete or overwrite my files or the original QUANT if I have it. If a step fails, show me the error and stop guessing.
+
+First check my system. QUANT-v2 needs 64-bit Linux or 64-bit Windows 10/11. If I have something else, tell me it will not work and stop.
+
+Linux:
+1. Make sure I have git, curl, a C/C++ compiler, pkg-config and Rust 1.98 or newer (from https://rustup.rs). On Debian or Ubuntu also install: libasound2-dev libxkbcommon-dev libgl1-mesa-dev libegl1-mesa-dev libwayland-dev libx11-dev. On other systems find the matching packages. On Fedora Silverblue, Kinoite and similar, build inside a toolbox of the same version as my system.
+2. Run: git clone --depth 1 https://github.com/Koncof/QUANT.git ~/src/QUANT-v2
+3. In that folder run: cargo build --locked --release --bin quant-linux
+4. Copy target/release/quant-linux, LICENSE and THIRD_PARTY.md to ~/.local/share/QUANT-v2/. Copy ui/mark.png there as quant-v2.png.
+5. For Remove background, put two files into ~/.local/share/QUANT/tools/. Keep any that are already there and match.
+   - u2netp.onnx from https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+     SHA-256: 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8
+   - libonnxruntime.so, which is lib/libonnxruntime.so.1.20.1 renamed, from https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-linux-x64-1.20.1.tgz
+     SHA-256: a5faaf78a37590d3fe640f887620e74f6022d34550172b91ad2131bf0ad77d64
+   If a checksum does not match, do not use the file and tell me.
+6. Install ffmpeg, yt-dlp and Node.js from my system packages. Most video, audio and download tools need them. Offer tesseract (reading text from pictures) and espeak-ng (reading aloud) as optional.
+7. Create ~/.local/share/applications/quant-v2.desktop with the name QUANT-v2, full paths to the program and icon, and StartupWMClass=quant-linux. Ask if I also want an icon on the desktop.
+8. Run ~/.local/share/QUANT-v2/quant-linux --check-package. It should end with "QUANT package OK (145 tools)". If something is missing, explain what it affects.
+
+Windows (nobody has run this version on Windows yet, tell me that first):
+1. Follow docs/build.md in the repository: git, Rust 1.98 or newer, and Visual Studio Build Tools with "Desktop development with C++" and the Windows SDK.
+2. Clone the repository into a new folder QUANT-v2 in my user folder and run sestavit.ps1 there. It creates QUANT.exe.
+3. The helper files and the AI model come from the original QUANT 1.24.1: https://github.com/noqter/QUANT/releases/tag/v1.24.1. If I agree to install it, run restore-tools.ps1 -Installed in the QUANT-v2 folder. It checks every file.
+4. Close the original QUANT before you start QUANT-v2. Warn me not to use "Update now" in QUANT-v2, because it installs the original app.
+
+When you finish, start QUANT-v2, tell me where it is, how to open it next time and how to remove it. Then offer to delete the build folder "target", which takes about 2 GB.
+```
 
 ## AI models
 
