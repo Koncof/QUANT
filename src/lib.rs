@@ -18,6 +18,7 @@ pub mod code_plus;
 pub mod design_plus;
 pub mod social_plus;
 pub mod pdf_text;
+pub mod file_tools;
 pub mod mega;
 pub mod markdown;
 pub mod netcheck;

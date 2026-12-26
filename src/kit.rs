@@ -45,7 +45,7 @@ macro_rules! modules {
         const WHOLE: &[&str] = &[$(stringify!($whole)),*];
     };
 }
-modules!(calculate calc_plus code_tools code_plus css_design design_plus paperwork data_plus clock_tools web_texts social_plus; );
+modules!(calculate calc_plus code_tools code_plus css_design design_plus paperwork data_plus clock_tools web_texts social_plus; file_tools);
 
 #[derive(Default)]
 pub struct Kit {

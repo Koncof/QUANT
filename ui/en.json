@@ -1731,6 +1731,15 @@
     "category": "docs"
   },
   {
+    "id": "file_tools",
+    "title": "Files and archives",
+    "sub": "ZIP, encryption, checksums, renaming",
+    "type": "kit",
+    "tags": "zip archiv šifrování encrypt aes chacha hash sha256 md5 crc32 přejmenování rename hex porovnání strom kódování encoding rozdělit split passphrase pin klíč ssh ed25519 rsa certifikát x509 vcf csv ics kalendář",
+    "group": "utils",
+    "category": "files"
+  },
+  {
     "id": "sizes",
     "title": "Picture sizes and print",
     "sub": "Aspect ratio, DPI, networks, covered parts",
