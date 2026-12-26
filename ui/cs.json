@@ -1467,5 +1467,14 @@
     "tags": "soukromí screenshot záznam sdílení obrazovky černá blokace krytí antiscreenshare",
     "group": "utils",
     "category": "other"
+  },
+  {
+    "id": "pdfedit",
+    "title": "Úprava PDF",
+    "sub": "Spojit, rozdělit, otočit, zamknout",
+    "type": "pdfedit",
+    "tags": "pdf spojit sloučit rozdělit stránky vybrat smazat pořadí otočit číslování čísla vodoznak heslo zamknout odemknout obrázky merge split rotate watermark password",
+    "group": "utils",
+    "category": "other"
   }
 ]

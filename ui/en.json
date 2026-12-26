@@ -1467,5 +1467,14 @@
     "tags": "privacy screenshot screen share recording block black antiscreenshare obrazovka sdílení záznam černá krytí",
     "group": "utils",
     "category": "other"
+  },
+  {
+    "id": "pdfedit",
+    "title": "Edit PDF",
+    "sub": "Merge, split, rotate, lock",
+    "type": "pdfedit",
+    "tags": "pdf merge combine join split extract delete reorder pages rotate numbers watermark password protect lock unlock pictures images spojit rozdělit otočit heslo",
+    "group": "utils",
+    "category": "other"
   }
 ]

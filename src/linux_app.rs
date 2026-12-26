@@ -273,7 +273,7 @@ fn supported(t: &Tool) -> bool {
             | "sorter" | "disk" | "narration" | "wificam" | "clipboard" | "restore" | "translate"
             | "ocr" | "capture" | "clipping" | "screenshot" | "mixer" | "microphone" | "voice"
             | "wifimic" | "touchpad" | "second" | "speaker" | "clicker" | "display" | "uninstall"
-            | "limiter" | "netcheck" | "symbols" | "cover"
+            | "limiter" | "netcheck" | "symbols" | "cover" | "pdfedit"
     )
 }
 
@@ -891,6 +891,7 @@ struct LinuxApp {
     colour: colour::Panel,
     limiter: limiter::Panel,
     netcheck: quant::netcheck::Test,
+    pdf_edit: quant::pdf_edit::Panel,
     symbols: crate::symbols::Panel,
     hub: screen::Hub,
     shot: screen::Shot,
@@ -948,6 +949,7 @@ impl LinuxApp {
             colour,
             limiter: limiter::Panel::default(),
             netcheck: Default::default(),
+            pdf_edit: Default::default(),
             symbols: Default::default(),
             hub,
             shot: screen::Shot::default(),
@@ -1671,6 +1673,10 @@ impl LinuxApp {
             "uninstall" => self.apps.ui(ui, en),
             "limiter" => self.limiter.ui(ui, en, &mut self.p.limiter),
             "netcheck" => self.netcheck.ui(ui, en, ACCENT, |ui, label| {
+                let text = RichText::new(label).color(BG).family(bold_family());
+                ui.add(Button::new(text).fill(ACCENT)).clicked()
+            }),
+            "pdfedit" => self.pdf_edit.ui(ui, en, ACCENT, &self.p.folder, |ui, label| {
                 let text = RichText::new(label).color(BG).family(bold_family());
                 ui.add(Button::new(text).fill(ACCENT)).clicked()
             }),
@@ -3631,7 +3637,7 @@ mod tests {
         let en = catalog(true);
         let cs = catalog(false);
         assert_eq!(en.len(), cs.len());
-        assert_eq!(cs.len(), 103);
+        assert_eq!(cs.len(), 104);
         let icons: HashMap<String, String> =
             serde_json::from_str(include_str!("../ui/icons.json")).unwrap();
         for t in &en {
@@ -3870,7 +3876,7 @@ mod tests {
         let en = catalog(true);
         let missing: Vec<_> = en.iter().filter(|t| !supported(t)).map(|t| &t.id).collect();
         assert!(missing.is_empty(), "{missing:?}");
-        assert_eq!(en.len(), 103);
+        assert_eq!(en.len(), 104);
     }
 
     #[test]

@@ -5,6 +5,8 @@ pub mod engine;
 pub mod extras;
 pub mod mega;
 pub mod netcheck;
+pub mod pdf_edit;
+pub mod pdf_text;
 mod pictures;
 pub mod system;
 

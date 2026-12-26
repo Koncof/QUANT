@@ -277,6 +277,7 @@ pub fn dependencies() -> std::collections::BTreeMap<&'static str, Vec<&'static s
         "rotate",
         "symbols",
         "antiscreenshare",
+        "pdfedit",
     ] {
         missing.insert(id, Vec::new());
     }
