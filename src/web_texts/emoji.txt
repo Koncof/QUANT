@@ -1,0 +1,72 @@
+❤️;červené srdce;red heart
+💙;modré srdce;blue heart
+🖤;černé srdce;black heart
+💔;zlomené srdce;broken heart
+😀;úsměv;smile
+😂;slzy smíchu;tears of joy
+🤣;válení smíchy;rolling laughing
+😅;nervózní smích;sweating smile
+😊;úsměv a ruměnec;blush
+😉;mrknutí;wink
+😍;zamilované oči;heart eyes
+😎;sluneční brýle;sunglasses
+🤔;přemýšlení;thinking
+😢;pláč;crying
+😡;vztek;angry
+😴;spánek;sleeping
+🤯;výbuch hlavy;mind blown
+🙈;opice;monkey
+👍;palec nahoru;thumbs up
+👎;palec dolů;thumbs down
+👏;potlesk;clapping
+👋;mávání;wave
+🙏;prosba a poděkování;prayer thanks
+🤝;podání ruky;handshake
+💪;síla;muscle
+👨‍👩‍👧‍👦;rodina;family
+🐶;pes;dog
+🐱;kočka;cat
+🐧;tučňák;penguin
+🌍;země;earth
+🌞;slunce;sun
+🌙;měsíc;moon
+⭐;hvězda;star
+🌧️;déšť;rain
+❄️;sníh;snow
+🔥;oheň;fire
+⚡;blesk;lightning
+🌈;duha;rainbow
+🌹;růže;rose
+🌲;strom;tree
+🍎;jablko;apple
+☕;káva;coffee
+🍕;pizza;pizza
+🎮;hry ovladač;game controller
+🏆;pohár;trophy
+⚽;fotbal;football
+🚀;raketa;rocket
+🚗;auto;car
+🚲;kolo;bicycle
+✈️;letadlo;airplane
+🏠;dům;house
+📱;telefon;phone
+💻;počítač;computer laptop
+🖥️;monitor;desktop computer
+🛠️;nářadí;tools
+⚙️;ozubené kolo;gear
+🔧;klíč;wrench
+🔐;zámek;lock
+💡;žárovka nápad;bulb idea
+📷;fotoaparát;camera
+🎤;mikrofon;microphone
+🎵;hudba;music
+✉️;dopis;mail
+📅;kalendář;calendar
+📈;graf;chart
+✅;hotovo;check
+❌;chyba;cross
+⚠️;varování;warning
+🎉;oslava;party
+🎁;dárek;gift
+🇨🇿;Česko česká vlajka;Czech flag
+🇸🇰;Slovensko slovenská vlajka;Slovak flag

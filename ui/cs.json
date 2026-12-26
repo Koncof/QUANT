@@ -1704,6 +1704,24 @@
     "category": "dev"
   },
   {
+    "id": "social",
+    "title": "Příspěvky na sítě",
+    "sub": "Délka, vlákna, hashtagy, kapitoly",
+    "type": "kit",
+    "tags": "instagram tiktok x twitter youtube hashtag vlákno příspěvek post",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "seo",
+    "title": "Náhledy webu a SEO",
+    "sub": "Vyhledávání, sdílení a nadpisy",
+    "type": "kit",
+    "tags": "seo google náhled titulek schema klíčová slova headline",
+    "group": "time",
+    "category": "docs"
+  },
+  {
     "id": "writing",
     "title": "Emoji, psaní a nápisy",
     "sub": "Oblak slov, ASCII, azbuka, e-maily",

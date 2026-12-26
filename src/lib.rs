@@ -1,3 +1,4 @@
+pub mod web_texts;
 pub mod clock_tools;
 pub mod data_plus;
 pub mod paperwork;
@@ -15,6 +16,7 @@ pub mod kit;
 pub mod calc_plus;
 pub mod code_plus;
 pub mod design_plus;
+pub mod social_plus;
 pub mod pdf_text;
 pub mod mega;
 pub mod markdown;

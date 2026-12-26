@@ -1704,6 +1704,24 @@
     "category": "dev"
   },
   {
+    "id": "social",
+    "title": "Social posts",
+    "sub": "Length, threads, hashtags, chapters",
+    "type": "kit",
+    "tags": "instagram tiktok x twitter youtube hashtag vlákno příspěvek post",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "seo",
+    "title": "Web previews and SEO",
+    "sub": "Search, sharing and headlines",
+    "type": "kit",
+    "tags": "seo google náhled titulek schema klíčová slova headline",
+    "group": "time",
+    "category": "docs"
+  },
+  {
     "id": "writing",
     "title": "Emoji, typing and banners",
     "sub": "Word cloud, ASCII, Cyrillic, emails",
