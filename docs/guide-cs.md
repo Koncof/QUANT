@@ -1,6 +1,6 @@
 # QUANT 1.24.1
 
-QUANT je sada 104 nástrojů pro Windows x64. Spusť **QUANT.exe** vedle složky **tools**.
+QUANT je sada 145 nástrojů pro Windows x64. Spusť **QUANT.exe** vedle složky **tools**.
 
 ## Stažení
 
@@ -15,6 +15,38 @@ Výchozí nastavení zapíná klipování na pozadí. V **Nástroje → Klipová
 ## Přenos na jiné PC
 
 Pro Windows 10 a 11 x64 rozbal celý ZIP, pak spusť **QUANT.exe**. Knihovny DLL a složka **tools** patří k programu. Nastavení si každý uživatel ukládá do vlastního profilu Windows. Verze N může potřebovat [Media Feature Pack](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n). Podpora snímání, zvukových funkcí a ovládání monitoru závisí na ovladačích a dostupných zařízeních.
+
+## Dokumenty, výpočty, vývoj a soubory
+
+Nástroje v kategoriích **Dokumenty**, **Výpočty**, **Vývoj** a **Soubory** a část nástrojů v **Obrázcích** a **Médiích** mají společné ovládání. Nahoře v poli **Co chceš udělat** vyber akci, vyplň pole a výsledek se ukáže hned, u souborů po stisku tlačítka. Dohromady jich je přes 600, proto je nejrychlejší hledání: stiskni **Ctrl K** a napiš třeba `DPH`, `podpis`, `hypotéka` nebo `faktura`. Akce se otevře přímo.
+
+Všechno běží v počítači bez internetu. Původní soubory zůstanou, výsledek se uloží do složky výstupu. Jedinou výjimkou je **Hromadné přejmenování**, které mění názvy souborů a umí je vrátit.
+
+### PDF
+
+- **Úprava PDF** spojuje, dělí, otáčí, čísluje, zamyká a podepisuje. Akce **Informace o PDF** ukáže velikost, písma, barvy, počet slov a co v souboru zabírá místo.
+- **Začernění a rozbor PDF → Psát a kreslit na stránky** přidá text, zvýraznění, čáry, šipky, rámečky a vlastní kresbu. Nástroj **Zabílení** text jen zakryje, v souboru zůstane.
+- **Bezpečné začernění** je pro tajné věci. Stránky převede na obrázky, takže text pod černou plochou v souboru vůbec není. Označ místa myší nebo napiš, co má zmizet, a výsledek vždy zkontroluj. U skenu bez textu hledání slov nic nenajde.
+- **Excel, Word a PDF → Dokument do PDF** převede Word, ODT i knihu EPUB bez dalších programů. Zachová nadpisy, seznamy, tabulky, odkazy a obrázky, přidá záložky a čísla stránek. Přesný vzhled ne. Ten umí nástroj **Dokumenty**, když je v počítači LibreOffice.
+- **Excel, Word a PDF → PowerPoint do PDF** udělá z každého snímku stránku. Text, obrázky, tvary a tabulky zůstanou na svém místě. Grafy, stíny a animace se nekreslí a přehled řekne, na kterém snímku chybí.
+
+### Faktury a doklady
+
+Vyplň dodavatele, odběratele a položky, součty a DPH se počítají samy. **Zapamatovat moje údaje** uloží tvé údaje do nastavení QUANTu v tomto počítači. Do PDF se přidá QR platba, když vyplníš číslo účtu. QUANT není účetní program a číselnou řadu si hlídej sám.
+
+**Přečíst účtenky z fotek** najde na účtence obchod, datum, položky, daň a součet. Hodnoty překontroluj, chyby můžeš opravit v přečteném textu i v polích. Všechny účtenky uložíš do tabulky CSV.
+
+### Čtení nahlas
+
+**Emoji, psaní a nápisy → Přečíst text nahlas** a **Přečíst PDF nahlas** zvýrazní větu, kterou právě čtou. Kliknutím na větu začneš číst od ní. Namluvený text jde uložit jako WAV.
+
+### Šifrování a archivy
+
+**Soubory a archivy → Zašifrovat soubor** používá AES-256 nebo ChaCha20 a heslo zesiluje Argon2id. Zapomenuté heslo nejde obnovit. ZIP s heslem otevře i 7-Zip. **GZIP a zamčené stránky** vyrobí soubor HTML, který se otevře v prohlížeči po zadání hesla.
+
+### Co na Linuxu potřebuje další balíček
+
+Zvuk a video potřebují `ffmpeg`. Fotky z iPhonu (HEIC) potřebují FFmpeg 8 s dekodérem HEVC. Ve Fedoře ho doplní balíček `ffmpeg` z RPM Fusion, bez něj QUANT řekne, co chybí. Pokud FFmpeg neumí H.264, videa se uloží v AV1. Stránky PDF kreslí `pdftoppm` z balíčku `poppler-utils`, a když chybí, nakreslí je QUANT sám. Čtení nahlas potřebuje `espeak-ng` a čtení účtenek z fotek Tesseract s češtinou (`tesseract-langpack-ces` ve Fedoře, `tesseract-ocr-ces` v Debianu).
 
 ## Limiter
 

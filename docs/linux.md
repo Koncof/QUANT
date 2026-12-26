@@ -85,7 +85,9 @@ names automatically.
 | `yt-dlp` | online media downloads | distro package or `tools/yt-dlp` |
 | `node` | JS runtime for yt-dlp, File link relay uploads, Virtual Camera/Universal Clipboard and helper scripts | distro package or `tools/node` |
 | `photorec` | Restore (deleted file recovery) | distro package `testdisk` (provides `photorec`), or copy it into `tools/photorec`; raw device access is requested through `pkexec` |
-| `tesseract` | Live OCR and Live Translator OCR | distro package `tesseract` plus language data (e.g. `tesseract-data-eng`, `tesseract-data-ces` on Arch; `tesseract-ocr`, `tesseract-ocr-eng`, `tesseract-ocr-ces` on Debian/Ubuntu), or `tools/tesseract` |
+| `pdftoppm` | PDF pages to images, redaction, comparison and drawing on pages | `poppler-utils` (`poppler` on Arch); without it QUANT draws the pages itself |
+| `espeak-ng` | reading texts and PDF files aloud | `espeak-ng` |
+| `tesseract` | Live OCR, Live Translator OCR and receipts; receipts can use the library alone | distro package `tesseract` plus language data (e.g. `tesseract-data-eng`, `tesseract-data-ces` on Arch; `tesseract-ocr`, `tesseract-ocr-eng`, `tesseract-ocr-ces` on Debian/Ubuntu), or `tools/tesseract` |
 | `pactl`, `parec`, `pacat` | App mixer, Microphone, AI Voice Changer, Virtual Microphone, Wi-Fi Speaker | `pulseaudio-utils` (Debian/Ubuntu, Fedora) or `libpulse` (Arch); works with PipeWire and PulseAudio |
 | `gpu-screen-recorder` | Recording and Clipping, Virtual Display on Wayland | distro package, AUR or its upstream build. X11 sessions fall back to `ffmpeg` |
 | `grim` | Screenshot fallback without a working portal | distro package (wlroots compositors) |
@@ -129,14 +131,16 @@ Global shortcuts need the input access described below. Without it, bind
 Results are saved to the output folder (`~/QUANT` by default), sorted into the
 same `Videos`, `Images`, `Audio`, … subfolders as on Windows.
 
-## Available tools (100)
+## Available tools (144)
 
 | Kind | Count | Tools |
 | --- | --- | --- |
 | File conversions and media tools | 36 | Mega Converter, Video frame, Audio volume, Rotate image, Video to GIF, Mute video, Remove background, Convert image, Compress video, Extract audio, Resize image, Video speed, Frame rate, Video size, Rotate video, Video crop, Loop video, Convert to MP4, Normalize audio, Reduce noise, Mono audio, Audio speed, Bass boost, Fade in, Shorten pauses, Crop image, Photo filters, Blur image, JPEG compression, Pixelate, Sharpen, Round avatar, White border, Fit, Voice Split, Reframe |
 | Online media | 16 | YouTube, TikTok, Twitch, Kick, Instagram, Streamable, Dailymotion and X (Twitter) → MP4 / MP3 |
-| Text and developer tools | 17 | Word count, Letter case, Clean lines, JSON formatter, Base64, URL encoding, Password maker, UUID generator, Color picker, Unix time, Data size, Percentages, Stopwatch, Countdown, Random picker, Live OCR, Live Translator |
-| Photos and colour | 7 | Color Finder, Photo palette, Image info, Color contrast, Color shades, Gradient maker, Create QR code |
+| Text, tables and PDF | 4 | Edit text, Tables & JSON, Markdown, Edit PDF |
+| Documents, numbers, developers, files, pictures and sound | 39 | The tools with the **What to do** list: invoices, PDF redaction and conversion, finance, maths, units, dates, charts, code formatter, networks, CSS, archives and encryption, picture editor, sound and video editing, QR and barcodes and others |
+| Text and developer tools | 19 | Symbol library, Documents & PDF, Word count, Letter case, Clean lines, JSON formatter, Base64, URL encoding, Password maker, UUID generator, Color picker, Unix time, Data size, Percentages, Stopwatch, Countdown, Random picker, Live OCR, Live Translator |
+| Photos and colour | 6 | Color Finder, Photo palette, Image info, Color contrast, Color shades, Gradient maker |
 | Files | 4 | Duplicate (identical files and similar photos), Auto Sorter, Disk map, Restore |
 | Phone & sharing | 8 | Phone transfer, File link, Virtual Camera, Universal Clipboard, Virtual Microphone, Remote Touchpad, Virtual Display, Wi-Fi Speaker |
 | Audio | 4 | Record Voice, App mixer, Microphone, AI Voice Changer |
@@ -217,6 +221,9 @@ them to the freedesktop trash.
 
 ## Limits
 
+- FFmpeg on Fedora has no H.264 encoder. Videos are saved as AV1 there, or as
+  MPEG-4 in MOV and TS files.
+- HEIC photos from an iPhone need FFmpeg 8 with an HEVC decoder.
 - Display colour does not work on GNOME and KDE Wayland sessions, which do not
   let apps set a gamma ramp. Digital vibrance is not available.
 - Virtual Display mirrors an existing monitor; it does not add a new one.
