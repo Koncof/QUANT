@@ -1740,6 +1740,69 @@
     "category": "files"
   },
   {
+    "id": "image_edit",
+    "title": "Picture editor",
+    "sub": "Crop, text, collage, frames, GIF, icons",
+    "type": "kit",
+    "tags": "obrázek image ořez crop velikost resize text vodoznak watermark meme filtry bílá koláž collage rámeček frame začernění redact exif gps metadata ico favicon gif svg base64 ascii",
+    "group": "photo",
+    "category": "images"
+  },
+  {
+    "id": "media_edit",
+    "title": "Sound and video editing",
+    "sub": "Trim, effects, subtitles, tones, camera",
+    "type": "kit",
+    "tags": "zvuk audio video střih trim spojit join pozpátku pitch fade ekvalizér eq mix reverb 8d vyzvánění text ve videu snímky mřížka slideshow spektrogram vlna lufs bpm tagy titulky srt vtt ass generátor dtmf metronom",
+    "group": "video",
+    "category": "media"
+  },
+  {
+    "id": "qr_codes",
+    "title": "QR and barcodes",
+    "sub": "Create and read, Wi-Fi, contact, EAN",
+    "type": "kit",
+    "tags": "qr kód code čárový barcode ean ean13 ean8 upc code128 wifi vcard kontakt email sms geo událost vevent logo sken scan svg",
+    "group": "utils",
+    "category": "other"
+  },
+  {
+    "id": "pdf_plus",
+    "title": "PDF redaction and review",
+    "sub": "Redact, compare, forms, tables",
+    "type": "kit",
+    "tags": "pdf začernění redact porovnání compare diff formulář acroform zploštit flatten hledání search záložky bookmarks osnova rozdělit split odkazy komentáře šedá inverze sken hlavička prázdné tabulka csv",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "pdf_export",
+    "title": "PDF conversion",
+    "sub": "Word, HTML, EPUB, PowerPoint, shrinking",
+    "type": "kit",
+    "tags": "pdf docx word html markdown md epub pptx powerpoint komprese velikost csv liché sudé dvoustrany spreads oprávnění tisk kopírování struktura přístupnost pdf/ua",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "image_plus",
+    "title": "Effects and drawing",
+    "sub": "Signature, pixel art, poster, SVG, quote",
+    "type": "kit",
+    "tags": "svg vektor trace lut cube dither floyd bayer polotón halftone solarizace histogram úrovně odšumění denoise podpis signature barvoslepost diff porovnání plakát a4 gif animace pixel art steganografie stego",
+    "group": "photo",
+    "category": "images"
+  },
+  {
+    "id": "sound_lab",
+    "title": "Tuner, piano, metronome",
+    "sub": "Drums, speaker and microphone test",
+    "type": "kit",
+    "tags": "zvuk audio ladička tuner centy metronom bpm tap tempo klavír piano bicí drum wav reproduktory speaker mikrofon mic úroveň dbfs test sluchu hearing",
+    "group": "audio",
+    "category": "media"
+  },
+  {
     "id": "sizes",
     "title": "Picture sizes and print",
     "sub": "Aspect ratio, DPI, networks, covered parts",

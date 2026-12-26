@@ -1740,6 +1740,69 @@
     "category": "files"
   },
   {
+    "id": "image_edit",
+    "title": "Úpravy obrázků",
+    "sub": "Ořez, text, koláž, rámečky, GIF, ikony",
+    "type": "kit",
+    "tags": "obrázek image ořez crop velikost resize text vodoznak watermark meme filtry bílá koláž collage rámeček frame začernění redact exif gps metadata ico favicon gif svg base64 ascii",
+    "group": "photo",
+    "category": "images"
+  },
+  {
+    "id": "media_edit",
+    "title": "Střih zvuku a videa",
+    "sub": "Střih, efekty, titulky, tóny, kamera",
+    "type": "kit",
+    "tags": "zvuk audio video střih trim spojit join pozpátku pitch fade ekvalizér eq mix reverb 8d vyzvánění text ve videu snímky mřížka slideshow spektrogram vlna lufs bpm tagy titulky srt vtt ass generátor dtmf metronom",
+    "group": "video",
+    "category": "media"
+  },
+  {
+    "id": "qr_codes",
+    "title": "QR a čárové kódy",
+    "sub": "Vytvořit i přečíst, Wi-Fi, vizitka, EAN",
+    "type": "kit",
+    "tags": "qr kód code čárový barcode ean ean13 ean8 upc code128 wifi vcard kontakt email sms geo událost vevent logo sken scan svg",
+    "group": "utils",
+    "category": "other"
+  },
+  {
+    "id": "pdf_plus",
+    "title": "Začernění a rozbor PDF",
+    "sub": "Začernit, porovnat, formuláře, tabulky",
+    "type": "kit",
+    "tags": "pdf začernění redact porovnání compare diff formulář acroform zploštit flatten hledání search záložky bookmarks osnova rozdělit split odkazy komentáře šedá inverze sken hlavička prázdné tabulka csv",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "pdf_export",
+    "title": "Převod PDF",
+    "sub": "Word, HTML, EPUB, PowerPoint, zmenšení",
+    "type": "kit",
+    "tags": "pdf docx word html markdown md epub pptx powerpoint komprese velikost csv liché sudé dvoustrany spreads oprávnění tisk kopírování struktura přístupnost pdf/ua",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "image_plus",
+    "title": "Efekty a kresba",
+    "sub": "Podpis, pixel art, plakát, SVG, citát",
+    "type": "kit",
+    "tags": "svg vektor trace lut cube dither floyd bayer polotón halftone solarizace histogram úrovně odšumění denoise podpis signature barvoslepost diff porovnání plakát a4 gif animace pixel art steganografie stego",
+    "group": "photo",
+    "category": "images"
+  },
+  {
+    "id": "sound_lab",
+    "title": "Ladička, klavír, metronom",
+    "sub": "Bicí, test reproduktorů a mikrofonu",
+    "type": "kit",
+    "tags": "zvuk audio ladička tuner centy metronom bpm tap tempo klavír piano bicí drum wav reproduktory speaker mikrofon mic úroveň dbfs test sluchu hearing",
+    "group": "audio",
+    "category": "media"
+  },
+  {
     "id": "sizes",
     "title": "Rozměry a tisk obrázků",
     "sub": "Poměr stran, DPI, sítě a zakrytá místa",

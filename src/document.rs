@@ -66,7 +66,7 @@ pub fn explain(en: bool, e: &str) -> Option<&'static str> {
 }
 
 /// Finds a program next to QUANT, in PATH or in its usual Windows folder.
-fn command(name: &str, missing: &str) -> Result<Command> {
+pub(crate) fn command(name: &str, missing: &str) -> Result<Command> {
     let file = format!("{name}{}", std::env::consts::EXE_SUFFIX);
     let mut places = vec![tool(&file)];
     let path = std::env::var_os("PATH").unwrap_or_default();
@@ -238,11 +238,27 @@ mod pages {
     use super::*;
 
     pub fn images(src: &Path, out: &Path, stem: &str, dir: &Path, cancel: &AtomicBool) -> Result<()> {
-        let mut cmd = command("pdftoppm", "paper-poppler")?;
+        let Ok(mut cmd) = command("pdftoppm", "paper-poppler") else {
+            return own(src, out, stem, cancel);
+        };
         cmd.args(["-png", "-scale-to", "2400"])
             .arg(src)
             .arg(out.join(format!("{stem} - page")));
         run(cmd, dir, cancel)
+    }
+    /// The same pictures without Poppler.
+    fn own(src: &Path, out: &Path, stem: &str, cancel: &AtomicBool) -> Result<()> {
+        let doc = crate::pdf_edit::open(src, "").map_err(|_| "paper-open")?;
+        let data = fs::read(src).map_err(err)?;
+        let pages = doc.get_pages();
+        let digits = pages.len().to_string().len();
+        for (n, id) in &pages {
+            crate::engine::check(cancel)?;
+            let [_, _, w, h] = crate::pdf_edit::frame(&doc, *id);
+            let page = crate::pdf_plus::render::render_page_own(data.clone(), *n, 2400. / w.max(h))?;
+            page.save(out.join(format!("{stem} - page-{n:0digits$}.png"))).map_err(err)?;
+        }
+        Ok(())
     }
     pub fn text(src: &Path, dir: &Path, cancel: &AtomicBool) -> Result<Vec<String>> {
         // Read every installed language, English alone would lose accents.
