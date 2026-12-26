@@ -1,0 +1,37 @@
+<main id="top">
+  <form class="panel" action="#top">
+    <h1>Přihláška na kurz</h1>
+    <p class="lede">Víkendová keramika pro začátečníky. Hlínu, nářadí i zástěry máme.</p>
+    <div class="field">
+      <label for="name">Jméno a příjmení</label>
+      <input id="name" name="name" autocomplete="name" placeholder="Jana Nováková"/>
+    </div>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="jana@example.com"/>
+      <p class="hint">Pošleme sem potvrzení a cestu k nám.</p>
+    </div>
+    <div class="field">
+      <label for="session">Termín</label>
+      <select id="session" name="session">
+        <option>Sobota dopoledne</option>
+        <option>Sobota odpoledne</option>
+        <option>Neděle dopoledne</option>
+      </select>
+    </div>
+    <fieldset>
+      <legend>Zkušenosti</legend>
+      <label class="choice"><input type="radio" name="level" checked=""/> Jdu poprvé</label>
+      <label class="choice"><input type="radio" name="level"/> Na kruhu jsem už točil/a</label>
+    </fieldset>
+    <div class="field">
+      <label for="notes">Máme něco vědět?</label>
+      <textarea id="notes" name="notes" rows="3"></textarea>
+    </div>
+    <label class="choice"><input type="checkbox" name="updates"/> Posílejte mi nové kurzy</label>
+    <div class="actions">
+      <button type="submit">Přihlásit se</button>
+      <button type="reset" class="secondary">Začít znovu</button>
+    </div>
+  </form>
+</main>

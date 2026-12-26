@@ -45,7 +45,7 @@ macro_rules! modules {
         const WHOLE: &[&str] = &[$(stringify!($whole)),*];
     };
 }
-modules!(calculate calc_plus code_tools code_plus css_design design_plus paperwork data_plus clock_tools web_texts social_plus; file_tools image_edit media_edit qr_codes pdf_plus pdf_export image_plus sound_lab);
+modules!(calculate calc_plus code_tools code_plus css_design design_plus paperwork data_plus office_files clock_tools web_texts social_plus handy; file_tools image_edit media_edit qr_codes pdf_plus pdf_export image_plus security_check file_inspect sound_lab);
 
 #[derive(Default)]
 pub struct Kit {
@@ -247,6 +247,19 @@ pub fn hits(ui: &mut Ui, en: bool, accent: Color32, query: &str, title: impl Fn(
 mod tests {
     use super::*;
     use std::collections::HashSet;
+
+    #[test]
+    fn search_finds_actions() {
+        for (query, name) in [
+            ("dph", "Přičíst DPH"), ("DPH odečíst", "Odečíst DPH"), ("vat", "Přičíst DPH"), ("faktura", "Faktura"), ("podpis", "Podpis nebo logo"), ("podpis", "Podpis do e-mailu"), ("velka cisla", "Velmi velká čísla"), ("typescript", "TypeScript na JavaScript"),
+            ("iban", "Zkontrolovat IBAN"), ("hypoteka", "Hypotéka"), ("rimske", "Římské číslice"), ("gantt", "Harmonogram, Ganttův graf"), ("jwt", "Přečíst token JWT"),
+            ("morse", "Text do morseovky"), ("kolik je hodin", "Kolik je hodin ve světě"), ("mortgage", "Hypotéka"), ("histogram", "Histogram"),
+        ] {
+            let hits = find(query);
+            assert!(hits.iter().take(4).any(|f| f.name[0] == name), "{query}: {:?}", hits.iter().take(5).map(|f| f.name[0]).collect::<Vec<_>>());
+        }
+        assert!(find("").is_empty() && find("x").is_empty() && find("qqqq").is_empty());
+    }
 
     /// Every action draws through the menu tool, also when tools share a module.
     #[test]

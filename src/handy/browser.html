@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="LANG">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QUANT</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1080px;padding:32px 20px 60px;background:#0c0c0e;color:#e7e7ec;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:34px 0 10px}
+p{margin:0 0 12px;color:#a4a4b0}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+button{font:inherit;padding:8px 16px;border-radius:9px;border:1px solid #34343c;background:#1b1c21;color:#e7e7ec;cursor:pointer}
+button:hover{border-color:#60e5a0}button[aria-pressed=true]{background:#60e5a0;border-color:#60e5a0;color:#0c0c0e;font-weight:600}
+.box{border:1px solid #2c2c32;border-radius:12px;overflow:hidden;background:#131317}
+table{width:100%;border-collapse:collapse}
+td,th{padding:9px 14px;text-align:left;vertical-align:top;border-top:1px solid #232329;overflow-wrap:anywhere}
+tr:first-child>*{border-top:0}th{font-weight:600;color:#a4a4b0;font-size:14px}
+td:first-child{width:32%;color:#c5c5cf}
+.good{color:#60e5a0}.bad{color:#ff8a8a}.mid{color:#f5be58}
+.id{font:600 28px/1.3 ui-monospace,monospace;color:#60e5a0;overflow-wrap:anywhere}
+@media(max-width:640px){.why{display:none}td:first-child{width:42%}}
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<nav><button id="info"></button><button id="print"></button><button id="again"></button><button id="copy"></button></nav>
+<main id="out"></main>
+<script>
+"use strict";
+const EN = document.documentElement.lang === "en";
+const t = (cs, en) => EN ? en : cs;
+const $ = id => document.getElementById(id);
+const make = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
+const attempt = (f, or) => { try { return f(); } catch { return or; } };
+const media = q => attempt(() => matchMedia(q).matches, false);
+const nav = navigator;
+const yes = v => v ? t("ano", "yes") : t("ne", "no");
+const none = t("neříká", "not reported");
+
+function graphics() {
+  const gl = document.createElement("canvas").getContext("webgl");
+  if (!gl) return null;
+  const more = gl.getExtension("WEBGL_debug_renderer_info");
+  const vendor = String(gl.getParameter(more ? more.UNMASKED_VENDOR_WEBGL : gl.VENDOR) || "");
+  const renderer = String(gl.getParameter(more ? more.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return { vendor, renderer, exact: !!more && renderer !== "" && !/^(webkit|mozilla)?\s*webgl$/i.test(renderer.trim()) };
+}
+function agent(ua) {
+  const find = list => { for (const [r, name] of list) { const m = r.exec(ua); if (m) return (name + " " + (m[1] || "").replace(/_/g, ".")).trim(); } return none; };
+  return {
+    browser: find([[/Edg(?:e|A|iOS)?\/([\d.]+)/, "Edge"], [/OPR\/([\d.]+)/, "Opera"], [/Vivaldi\/([\d.]+)/, "Vivaldi"], [/SamsungBrowser\/([\d.]+)/, "Samsung Internet"], [/(?:Firefox|FxiOS)\/([\d.]+)/, "Firefox"], [/(?:Chrome|CriOS)\/([\d.]+)/, "Chrome / Chromium"], [/Version\/([\d.]+).*Safari/, "Safari"]]),
+    engine: find([[/Gecko\/.*Firefox\/([\d.]+)/, "Gecko"], [/Chrome\/([\d.]+)/, "Blink"], [/AppleWebKit\/([\d.]+)/, "WebKit"]]),
+    os: find([[/Windows NT ([\d.]+)/, "Windows NT"], [/Android ([\d.]+)/, "Android"], [/(?:iPhone|CPU) OS ([\d_]+)/, "iOS"], [/Mac OS X ([\d_.]+)/, "macOS"], [/CrOS/, "ChromeOS"], [/Linux/, "Linux"]]),
+    kind: /iPad|Tablet/.test(ua) ? "tablet" : /Mobi|iPhone|Android/.test(ua) ? t("telefon", "phone") : t("počítač", "computer"),
+  };
+}
+const canEncode = type => attempt(() => { const c = document.createElement("canvas"); c.width = c.height = 1; return c.toDataURL(type).startsWith("data:" + type); }, false);
+const FEATURES = () => {
+  const g = globalThis;
+  const gl = kind => attempt(() => !!document.createElement("canvas").getContext(kind), false);
+  return [
+    [t("Service workers, stránky bez internetu", "Service workers (offline pages)"), "serviceWorker" in nav], ["Web Workers", typeof Worker === "function"], ["WebAssembly", typeof WebAssembly === "object"],
+    ["SharedArrayBuffer", typeof SharedArrayBuffer === "function" && g.crossOriginIsolated === true], ["WebGL", gl("webgl")], ["WebGL 2", gl("webgl2")], ["WebGPU", "gpu" in nav], ["OffscreenCanvas", typeof OffscreenCanvas === "function"],
+    [t("Úložiště IndexedDB", "IndexedDB storage"), attempt(() => !!g.indexedDB, false)], [t("Zápis do schránky", "Clipboard writing"), typeof nav.clipboard?.writeText === "function"], [t("Sdílení", "Web Share"), typeof nav.share === "function"], ["WebRTC", typeof g.RTCPeerConnection === "function"],
+    [t("Oznámení", "Notifications"), typeof g.Notification === "function"], [t("Poloha", "Geolocation"), "geolocation" in nav], ["Web Bluetooth", "bluetooth" in nav], ["WebUSB", "usb" in nav], ["Web Serial", "serial" in nav],
+    [t("Výběr souborů a složek", "File System Access pickers"), typeof g.showOpenFilePicker === "function"], [t("Komprese", "Compression streams"), typeof g.CompressionStream === "function"], [t("Displej zůstane zapnutý", "Screen Wake Lock"), "wakeLock" in nav], [t("Vibrace", "Vibration"), typeof nav.vibrate === "function"],
+    [t("Přístupové klíče (WebAuthn)", "Passkeys (WebAuthn)"), typeof g.PublicKeyCredential === "function"], [t("Platby", "Payment Request"), typeof g.PaymentRequest === "function"], ["Intl.Segmenter", typeof Intl.Segmenter === "function"], [t("Plynulé přechody stránek", "View transitions"), typeof document.startViewTransition === "function"],
+    [t("Umí uložit WebP", "Canvas can save WebP"), canEncode("image/webp")], [t("Umí uložit AVIF", "Canvas can save AVIF"), canEncode("image/avif")],
+  ];
+};
+const CODECS = [["H.264 (MP4)", 'video/mp4; codecs="avc1.42E01E"', "video/mp4"], ["HEVC / H.265 (MP4)", 'video/mp4; codecs="hvc1.1.6.L93.B0"'], ["AV1 (MP4)", 'video/mp4; codecs="av01.0.05M.08"'], ["VP8 (WebM)", 'video/webm; codecs="vp8"', "video/webm;codecs=vp8"], ["VP9 (WebM)", 'video/webm; codecs="vp9"', "video/webm;codecs=vp9"], ["Theora (Ogg)", 'video/ogg; codecs="theora"'], ["AAC (MP4)", 'audio/mp4; codecs="mp4a.40.2"', "audio/mp4"], ["MP3", "audio/mpeg"], ["Opus (WebM)", 'audio/webm; codecs="opus"', "audio/webm;codecs=opus"], ["Opus (Ogg)", 'audio/ogg; codecs="opus"', "audio/ogg;codecs=opus"], ["Vorbis (Ogg)", 'audio/ogg; codecs="vorbis"'], ["FLAC", "audio/flac"], ["WAV (PCM)", 'audio/wav; codecs="1"']];
+
+let report = "";
+function table(name, rows, head) {
+  const out = $("out");
+  if (name) { out.append(make("h2", name)); report += "\n## " + name + "\n"; }
+  const box = make("div", undefined, "box"), tab = make("table");
+  if (head) { const r = make("tr"); head.forEach((h, i) => r.append(make("th", h, i === 3 ? "why" : undefined))); tab.append(r); }
+  for (const row of rows) {
+    const r = make("tr");
+    row.cells.forEach((c, i) => r.append(make("td", c, i === row.tone?.[0] ? row.tone[1] : i === 3 ? "why" : undefined)));
+    tab.append(r);
+    report += row.cells[0] + ": " + row.cells.slice(1).join(" / ") + "\n";
+  }
+  box.append(tab); out.append(box);
+}
+const row = (...cells) => ({ cells: cells.map(String) });
+const answer = (name, v) => ({ cells: [name, yes(v)], tone: [1, v ? "good" : "bad"] });
+const size = (a, b) => a + " × " + b;
+
+function showInfo() {
+  const s = screen, k = devicePixelRatio || 1, i = Intl.DateTimeFormat().resolvedOptions(), a = agent(nav.userAgent), gl = attempt(graphics, null);
+  const east = -new Date().getTimezoneOffset(), p = n => String(n).padStart(2, "0");
+  const pointer = media("(pointer: fine)") ? t("přesné (myš, pero)", "fine (mouse, pen)") : media("(pointer: coarse)") ? t("dotyk", "touch") : media("(pointer: none)") ? t("žádné", "none") : none;
+  table(t("Obrazovka", "Display"), [
+    row(t("Velikost obrazovky", "Screen size"), size(s.width, s.height)), row(t("Volné místo pro okna", "Available to windows"), size(s.availWidth, s.availHeight)), row(t("Obsah okna", "Window content area"), size(innerWidth, innerHeight)),
+    row(t("Zvětšení", "Pixel ratio"), Math.round(k * 1000) / 1000 + "×"), row(t("Skutečné body obrazovky", "Screen in device pixels"), size(Math.round(s.width * k), Math.round(s.height * k))), row(t("Hloubka barev", "Color depth"), s.colorDepth + t(" bitů", "-bit")),
+    row(t("Natočení", "Orientation"), s.orientation?.type || none), row(t("Vzhled", "Preferred color scheme"), media("(prefers-color-scheme: dark)") ? t("tmavý", "dark") : media("(prefers-color-scheme: light)") ? t("světlý", "light") : t("neurčený", "no preference")),
+    row(t("Omezit animace", "Reduce motion"), yes(media("(prefers-reduced-motion: reduce)"))), row(t("Ukazování", "Main pointer"), pointer), row(t("Umí najet bez kliknutí", "Can hover"), yes(media("(hover: hover)"))),
+  ]);
+  table(t("Jazyk a čas", "Language and time"), [
+    row(t("Jazyk", "Preferred language"), nav.language || none), row(t("Všechny jazyky po řadě", "All languages, in order"), (nav.languages || []).join(", ") || none), row(t("Místní zvyklosti", "Formatting locale"), i.locale), row(t("Časové pásmo", "Time zone"), i.timeZone || none),
+    row(t("Posun od UTC", "Offset from UTC now"), "UTC" + (east < 0 ? "-" : "+") + p(Math.floor(Math.abs(east) / 60)) + ":" + p(Math.abs(east) % 60)), row(t("Čísla vypadají", "Numbers look like"), new Intl.NumberFormat().format(1234567.89)), row(t("Datum vypadá", "Dates look like"), new Intl.DateTimeFormat(undefined, { dateStyle: "full", timeStyle: "short" }).format(new Date())),
+  ]);
+  table(t("Počítač", "Hardware hints"), [
+    row(t("Vlákna procesoru", "Logical processors"), nav.hardwareConcurrency || none), row(t("Paměť", "Device memory"), nav.deviceMemory ? t("asi ", "about ") + nav.deviceMemory + " GB" : none), row(t("Dotyků najednou", "Touch points"), nav.maxTouchPoints || 0), row(t("Grafika", "Graphics"), gl ? gl.renderer : none),
+  ]);
+  table(t("Prohlížeč", "Browser"), [
+    row(t("Prohlížeč", "Browser"), a.browser), row(t("Jádro", "Engine"), a.engine), row(t("Systém", "Operating system"), a.os), row(t("Zařízení", "Device type"), a.kind), answer("Cookies", nav.cookieEnabled), row(t("Síť", "Network"), nav.onLine ? t("připojeno", "online") : t("odpojeno", "offline")),
+    answer(t("Bezpečné prostředí", "Secure context"), isSecureContext), answer(t("Oddělené od jiných webů", "Cross-origin isolated"), globalThis.crossOriginIsolated === true), row("User-Agent", nav.userAgent),
+  ]);
+  table(t("Co prohlížeč umí", "Features"), FEATURES().map(f => answer(...f)));
+  const video = document.createElement("video");
+  table(t("Video a zvuk", "Media formats"), CODECS.map(([name, mime, record]) => {
+    const play = attempt(() => video.canPlayType(mime), "");
+    return { cells: [name, play === "probably" ? t("nejspíš přehraje", "probably plays") : play === "maybe" ? t("možná přehraje", "maybe plays") : t("nepřehraje", "can't play"), record ? (attempt(() => MediaRecorder.isTypeSupported(record), false) ? t("umí nahrávat", "can record") : t("neumí nahrávat", "can't record")) : "—"], tone: [1, play === "probably" ? "good" : play ? "mid" : "bad"] };
+  }));
+  $("out").append(make("p", t("Název prohlížeče, jádro a systém jsou z textu User-Agent, který prohlížeče zjednodušují a doplňky umí změnit.", "Browser, engine and system come from the user-agent string, which browsers simplify and extensions can change.")));
+}
+
+const FONTS = ["Arial", "Helvetica Neue", "Times New Roman", "Courier New", "Verdana", "Georgia", "Trebuchet MS", "Tahoma", "Segoe UI", "Calibri", "Cambria", "Consolas", "Candara", "Menlo", "Monaco", "Avenir", "Futura", "Gill Sans", "Optima", "Palatino", "Lucida Grande", "Roboto", "Noto Sans", "Ubuntu", "Cantarell", "DejaVu Sans", "Liberation Sans", "Comic Sans MS", "Impact", "Garamond"];
+const COMMON = new Set("1920x1080 1366x768 1536x864 1440x900 1280x720 1280x800 1600x900 2560x1440 1680x1050 1280x1024 3840x2160 2560x1600 1512x982 1470x956 390x844 393x852 393x873 375x812 375x667 414x896 360x800 412x915 430x932 428x926 768x1024 820x1180".split(" "));
+function drawing() {
+  const c = document.createElement("canvas"); c.width = 240; c.height = 60;
+  const d = c.getContext("2d"); if (!d) return null;
+  d.textBaseline = "top"; d.font = "16px serif"; d.fillStyle = "#f60"; d.fillRect(100, 5, 80, 30); d.fillStyle = "#069"; d.fillText("Fingerprint ✓ 1.0 Ωж", 4, 10);
+  d.fillStyle = "rgba(102, 204, 0, 0.7)"; d.beginPath(); d.arc(60, 40, 18, 0, Math.PI * 2); d.fill();
+  return c.toDataURL();
+}
+async function hash(text) {
+  const data = new TextEncoder().encode(text);
+  if (crypto.subtle) return [...new Uint8Array(await crypto.subtle.digest("SHA-256", data))].map(b => b.toString(16).padStart(2, "0")).join("");
+  let a = 0xcbf29ce484222325n;
+  for (const b of data) a = ((a ^ BigInt(b)) * 0x100000001b3n) & 0xffffffffffffffffn;
+  return a.toString(16).padStart(16, "0");
+}
+function fonts() {
+  const d = document.createElement("canvas").getContext("2d"); if (!d) return [];
+  const wide = f => { d.font = "72px " + f; return d.measureText("mmmmmmmmmmlli10OQ@#").width; };
+  const bases = ["monospace", "serif", "sans-serif"], usual = bases.map(wide);
+  return FONTS.filter(f => bases.some((b, i) => wide('"' + f + '", ' + b) !== usual[i]));
+}
+async function showPrint() {
+  const LEVEL = { common: [t("má to hodně lidí", "shared by many"), "good"], varies: [t("různé", "varies"), "mid"], distinctive: [t("nápadné", "distinctive"), "bad"], high: [t("hodně nápadné", "highly distinctive"), "bad"], protected: [t("prohlížeč to mění", "randomised by your browser"), "good"], hidden: [t("schované", "not exposed"), "good"] };
+  const zone = attempt(() => Intl.DateTimeFormat().resolvedOptions().timeZone, null), langs = attempt(() => [...(nav.languages || [nav.language])], []), s = screen, k = Math.round((devicePixelRatio || 1) * 1000) / 1000;
+  const one = attempt(drawing, null), two = attempt(drawing, null), gl = attempt(graphics, null), found = attempt(fonts, []), cores = nav.hardwareConcurrency ?? null, memory = nav.deviceMemory ?? null;
+  const usual = COMMON.has(s.width + "x" + s.height) || COMMON.has(s.height + "x" + s.width), ratio = [1, 1.25, 1.5, 2, 2.625, 3].includes(k), dnt = nav.doNotTrack === "1", gpc = nav.globalPrivacyControl;
+  const draw = one && two && one !== "data:," ? { hash: await hash(one), noisy: one !== two } : null;
+  const A = [
+    ["User-Agent", nav.userAgent, "varies", t("Posílá se s každým dotazem. Dnešní prohlížeče většinu nemění, sám o sobě řekne jen prohlížeč a systém.", "Sent with every request. Current browsers freeze most of it, so on its own it says little beyond browser and system.")],
+    [t("Platforma", "Platform"), nav.platform || none, "common", t("Druh systému, stejný mají všichni s ním.", "The system family, shared with everyone on it.")],
+    [t("Jazyky", "Languages"), langs.join(", ") || none, langs.length <= 1 && /^(en|es|zh|fr|de|pt|ja|ru)(-|$)/i.test(langs[0] || "") ? "common" : langs.length <= 2 ? "varies" : "distinctive", t("Každý jazyk navíc a jejich pořadí zužuje okruh lidí.", "Every extra language and their order narrow the crowd.")],
+    [t("Časové pásmo", "Time zone"), zone || none, "varies", t("Prozradí oblast, kde jsi.", "Places you in a region.")],
+    [t("Velikost obrazovky", "Screen size"), size(s.width, s.height), usual ? "common" : "distinctive", usual ? t("Jedna z nejběžnějších velikostí.", "One of the most common sizes.") : t("Méně běžná velikost.", "A less common size.")],
+    [t("Volné místo pro okna", "Available screen area"), size(s.availWidth, s.availHeight), "varies", t("Obrazovka bez lišt, záleží na jejich velikosti a místě.", "The screen minus taskbars, their size and place differ.")],
+    [t("Zvětšení", "Pixel ratio"), k, ratio ? "common" : "distinctive", ratio ? t("Obvyklá hodnota.", "A standard density.") : t("Neobvyklá hodnota, často ze zvětšení stránky.", "An unusual density, often from a zoom level.")],
+    [t("Hloubka barev", "Color depth"), s.colorDepth, "common", t("Skoro každý displej má 24 nebo 30 bitů.", "Almost every display reports 24 or 30 bits.")],
+    [t("Vlákna procesoru", "Processor cores"), cores ?? none, cores === null ? "hidden" : cores === 4 || cores === 8 ? "common" : [2, 6, 10, 12, 16].includes(cores) ? "varies" : "distinctive", t("Nejvíc lidí má 4 nebo 8.", "Most people have 4 or 8.")],
+    [t("Paměť", "Device memory"), memory === null ? none : memory + " GB", memory === null ? "hidden" : "common", t("Prohlížeč ji zaokrouhluje.", "Rounded by the browser.")],
+    [t("Dotyků najednou", "Touch points"), nav.maxTouchPoints || 0, "common", t("Odliší dotykové displeje od počítačů.", "Separates touch screens from desktops.")],
+    ["Do Not Track", yes(dnt), dnt ? "distinctive" : "common", dnt ? t("Zapíná to málo lidí, takže tě to paradoxně odliší.", "Few people turn this on, so it makes a browser stand out.") : t("Obvyklé nastavení.", "The default.")],
+    ["Global Privacy Control", typeof gpc === "boolean" ? yes(gpc) : none, gpc ? "varies" : "common", t("Prosí weby, ať tvoje údaje neprodávají.", "Asks sites not to sell your data.")],
+    [t("Vzhled", "Color scheme"), media("(prefers-color-scheme: dark)") ? t("tmavý", "dark") : t("světlý", "light"), "common", t("Rozděluje lidi jen na dvě velké skupiny.", "Splits people into two large groups.")],
+    [t("Omezit animace", "Reduced motion"), yes(media("(prefers-reduced-motion: reduce)")), media("(prefers-reduced-motion: reduce)") ? "varies" : "common", t("Zapíná to menšina lidí.", "A setting that a minority turns on.")],
+    [t("Vlastní prohlížeč PDF", "Built-in PDF viewer"), typeof nav.pdfViewerEnabled === "boolean" ? yes(nav.pdfViewerEnabled) : none, "common", t("Na počítači ho má skoro každý prohlížeč.", "Almost every desktop browser has one.")],
+    [t("Zkušební kresba", "Canvas drawing"), draw ? draw.hash.slice(0, 16) : none, draw ? draw.noisy ? "protected" : "high" : "hidden", draw?.noisy ? t("Dvě stejné kresby vyšly jinak, prohlížeč do nich přidává šum.", "Two same drawings differed, the browser adds noise.") : t("Přesné body záleží na grafice, ovladači a písmech. Jeden z nejsilnějších znaků.", "The exact pixels depend on the graphics card, driver and fonts. One of the strongest signs.")],
+    [t("Grafická karta", "Graphics card (WebGL)"), gl ? [gl.vendor, gl.renderer].filter(Boolean).join(" · ") : none, gl ? gl.exact ? "high" : "varies" : "hidden", t("Přesný název karty má málokdo stejný.", "Few others share the exact name.")],
+    [t("Písma", "Installed fonts"), found.join(", ") || t("žádné z hledaných", "none of the checked"), "varies", t(`Nalezeno ${found.length} z ${FONTS.length}. Přidaná písma tě odliší.`, `${found.length} of the ${FONTS.length} checked. Added fonts make a browser stand out.`)],
+  ];
+  const id = (await hash(JSON.stringify(A.map(a => a[1])))).slice(0, 16), stand = A.filter(a => a[2] === "distinctive" || a[2] === "high").length;
+  $("out").append(make("h2", t("Otisk", "Fingerprint ID")), make("div", id, "id"), make("p", t(`Nápadných je ${stand} z ${A.length} údajů. Dohromady podle nich weby prohlížeč poznají i bez cookies.`, `${stand} of ${A.length} attributes stand out. Combined, sites recognise this browser by them even without cookies.`)));
+  report += id + "\n";
+  table("", A.map(a => ({ cells: [a[0], String(a[1]), LEVEL[a[2]][0], a[3]], tone: [2, LEVEL[a[2]][1]] })), [t("Údaj", "Attribute"), t("Hodnota", "Value"), t("Jak moc prozrazuje", "How identifying"), t("Proč", "Why")]);
+  $("out").append(make("p", t("Hodnocení je odhad podle toho, jak běžná hodnota je. Stránka nic neposílá, proto tě nemůže porovnat s ostatními.", "The ratings are rules of thumb. This page sends nothing, so it cannot compare you with other people.")));
+}
+let print = PRINT;
+async function show() {
+  $("info").setAttribute("aria-pressed", !print); $("print").setAttribute("aria-pressed", print);
+  report = $("title").textContent + "\n"; $("out").replaceChildren();
+  if (print) await showPrint(); else showInfo();
+}
+$("title").textContent = t("Co o sobě říká tenhle prohlížeč", "What this browser says about itself");
+$("lead").textContent = t("Všechno se zjistilo teď v tomhle prohlížeči. Nic se nikam neposlalo a stránka se internetu ani nemůže zeptat.", "Read from this browser just now. Nothing was sent anywhere and the page can't even reach the internet.");
+$("info").textContent = t("Údaje", "Details"); $("print").textContent = t("Otisk prohlížeče", "Fingerprint"); $("again").textContent = t("Načíst znovu", "Read again"); $("copy").textContent = t("Zkopírovat", "Copy");
+$("info").onclick = () => { print = false; show(); }; $("print").onclick = () => { print = true; show(); }; $("again").onclick = show;
+$("copy").onclick = async () => {
+  try { await nav.clipboard.writeText(report); } catch { const a = make("textarea"); a.value = report; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  $("copy").textContent = t("Zkopírováno", "Copied"); setTimeout(() => $("copy").textContent = t("Zkopírovat", "Copy"), 1500);
+};
+show();
+</script>
+</body>
+</html>

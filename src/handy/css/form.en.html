@@ -1,0 +1,37 @@
+<main id="top">
+  <form class="panel" action="#top">
+    <h1>Book a workshop place</h1>
+    <p class="lede">Weekend pottery classes for beginners. Clay, tools and aprons are provided.</p>
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" autocomplete="name" placeholder="Ada Lovelace"/>
+    </div>
+    <div class="field">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="ada@example.com"/>
+      <p class="hint">We send the confirmation and directions here.</p>
+    </div>
+    <div class="field">
+      <label for="session">Session</label>
+      <select id="session" name="session">
+        <option>Saturday morning</option>
+        <option>Saturday afternoon</option>
+        <option>Sunday morning</option>
+      </select>
+    </div>
+    <fieldset>
+      <legend>Experience</legend>
+      <label class="choice"><input type="radio" name="level" checked=""/> First time</label>
+      <label class="choice"><input type="radio" name="level"/> I have used a wheel before</label>
+    </fieldset>
+    <div class="field">
+      <label for="notes">Anything we should know?</label>
+      <textarea id="notes" name="notes" rows="3"></textarea>
+    </div>
+    <label class="choice"><input type="checkbox" name="updates"/> Tell me about new classes</label>
+    <div class="actions">
+      <button type="submit">Reserve my place</button>
+      <button type="reset" class="secondary">Start again</button>
+    </div>
+  </form>
+</main>

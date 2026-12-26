@@ -1524,6 +1524,24 @@
     "category": "docs"
   },
   {
+    "id": "office",
+    "title": "Excel, Word a PDF",
+    "sub": "Převody dokumentů a hromadné dopisy",
+    "type": "kit",
+    "tags": "xlsx docx odt pptx epub excel word převod korespondence jupyter convert",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "mail",
+    "title": "Uložené e-maily",
+    "sub": "Obsah a přílohy souborů EML a MSG",
+    "type": "kit",
+    "tags": "eml msg outlook pošta příloha email attachment",
+    "group": "time",
+    "category": "docs"
+  },
+  {
     "id": "finance",
     "title": "Finance",
     "sub": "Půjčky, DPH, spoření a mzda",
@@ -1794,6 +1812,24 @@
     "category": "images"
   },
   {
+    "id": "security_check",
+    "title": "Kontrola bezpečnosti",
+    "sub": "Odkazy, e-maily, osobní údaje, hesla",
+    "type": "kit",
+    "tags": "bezpečnost security url phishing homoglyf email spf dkim dmarc hlavičky headers csp hash otisk luhn karta začernění pii rodné číslo iban účet metadata docx xlsx pptx odt bcrypt argon2 pem der jwk csr certifikát",
+    "group": "utils",
+    "category": "files"
+  },
+  {
+    "id": "file_inspect",
+    "title": "Pohled do souborů",
+    "sub": "Programy, APK, databáze, písma, torrent",
+    "type": "kit",
+    "tags": "pe elf exe dll apk android plist torrent bencode sqlite databáze písmo font ttf otf gzip tar archiv zkušební soubor dummy řetězce strings entropie graf",
+    "group": "utils",
+    "category": "files"
+  },
+  {
     "id": "sound_lab",
     "title": "Ladička, klavír, metronom",
     "sub": "Bicí, test reproduktorů a mikrofonu",
@@ -1810,5 +1846,14 @@
     "tags": "rozlišení dpi poměr stran instagram velikost aspect ratio",
     "group": "photo",
     "category": "images"
+  },
+  {
+    "id": "archive",
+    "title": "GZIP a zamčené stránky",
+    "sub": "Zabalit soubor, stránka s heslem",
+    "type": "kit",
+    "tags": "gzip gz tgz zabalit heslo šifrovaná stránka html pack locked encrypted",
+    "group": "utils",
+    "category": "files"
   }
 ]
