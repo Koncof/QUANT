@@ -235,19 +235,7 @@ fn transform(id: &str, s: &str, m: &str, n: f64, en: bool) -> Option<String> {
                 d.to_rfc3339()
             )
         }
-        "units" => {
-            let units = ["B", "KB", "MB", "GB", "TB"];
-            let x = value()? * 1000_f64.powi(units.iter().position(|u| *u == m)? as i32);
-            if x < 0. {
-                return None;
-            }
-            units
-                .iter()
-                .enumerate()
-                .map(|(i, u)| format!("{} {u}", x / 1000_f64.powi(i as i32)))
-                .collect::<Vec<_>>()
-                .join("\n")
-        }
+        "units" => quant::calculate::data_sizes(value()?, m, en)?,
         "percent" => {
             let x = value()?;
             let y = x * n / 100.;
@@ -376,7 +364,7 @@ fn quick(ui: &mut Ui, id: &str, f: &mut Form, en: bool) {
         "case" => "ABC abc Abc",
         "json" => "Pretty Minify",
         "lines" => "Unique Trim Sort",
-        "units" => "MB B KB GB TB",
+        "units" => "MB B KB GB TB KiB MiB GiB TiB bit",
         "b64" | "urlencode" => "Encode Decode",
         "password" => "ABC123! ABC123",
         _ => "",
@@ -1563,6 +1551,7 @@ impl App {
         }
         if ty == "netcheck" { return self.netcheck.ui(ui, en, layout::green(), primary); }
         if ty == "pdfedit" { return self.pdf_edit.ui(ui, en, layout::green(), &self.p.folder, primary); }
+        if ty == "kit" { let id = id.to_owned(); return self.kit.ui(ui, en, layout::green(), &self.p.folder, &id); }
         if ty == "markdown" { return self.markdown.ui(ui, en, layout::green(), &self.p.folder); }
         if ty == "dataedit" { return self.data_edit.ui(ui, en, layout::green(), &self.p.folder); }
         if ty == "textedit" { return self.text_edit.ui(ui, en, layout::green(), &self.p.folder); }

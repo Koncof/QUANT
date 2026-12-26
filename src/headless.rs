@@ -35,6 +35,7 @@ pub(super) fn mock() -> App {
         text_edit: Default::default(),
         data_edit: Default::default(),
         markdown: Default::default(),
+        kit: Default::default(),
         tool: Default::default(),
         tabs: Default::default(),
         busy: false,
@@ -80,7 +81,7 @@ fn screens() {
     for en in [false, true] {
         a.p.en = en;
         a.items = catalog(en);
-        assert_eq!(a.items.len(), 107);
+        assert_eq!(a.items.len(), 121);
         for id in ["island", "portal", "deck", "pulse", "pocket"] {
             assert!(!a.items.iter().any(|t| t["id"] == id));
         }
@@ -366,7 +367,7 @@ fn preview() {
                     | "narration"
                     | "instagramvideo"
                     | "instagramaudio"
-                    | "fit" | "voicesplit" | "reframe" | "duplicate" | "restore" | "limiter" | "downloads" | "netcheck" | "netrun" | "paper" | "symbols" | "cover" | "pdfedit" | "textedit" | "dataedit" | "markdown"
+                    | "fit" | "voicesplit" | "reframe" | "duplicate" | "restore" | "limiter" | "downloads" | "netcheck" | "netrun" | "paper" | "symbols" | "cover" | "pdfedit" | "textedit" | "dataedit" | "markdown" | "kit"
                     | "wifimic"
                     | "wificam"
                     | "touchpad"

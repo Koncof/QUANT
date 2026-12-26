@@ -659,4 +659,43 @@ mod tests {
         let of = |c| font.unicode.get(&c).map(String::as_str);
         assert_eq!([of(3), of(4), of(0x10), of(0x12), of(0x20), of(0x21), of(0x30)], [Some(" "), Some("fi"), Some("A"), Some("C"), Some("ř"), Some("🙂"), None]);
     }
+
+    /// Text made by our own writer with an embedded font comes back whole and in place.
+    #[test]
+    fn reads_embedded_fonts() {
+        let mut p = crate::paperwork::pdf::Paper::new(595., 842., false).unwrap();
+        let line = "Smlouva s panem Janem Novákem, r. č. 850101/0012, bydliště Žďár";
+        p.text(50., 100., 12., [0.; 3], false, line).unwrap();
+        p.text(50., 130., 12., [0.; 3], true, "Druhý řádek").unwrap();
+        let end = 50. + p.measure(line, 12.);
+        let doc = Document::load_mem(&p.finish().unwrap()).unwrap();
+        let page = *doc.get_pages().values().next().unwrap();
+        assert_eq!(text(&doc, page), format!("{line}\n\nDruhý řádek"));
+        let all = glyphs(&doc, page);
+        let last = &all[line.chars().count() - 1];
+        assert!((last.area[2] - end).abs() < 0.1 && (last.size - 12.).abs() < 0.01, "{last:?} {end}");
+    }
+
+    #[test]
+    fn broken_input_does_not_panic() {
+        use rand::{Rng, SeedableRng};
+        let mut rng = rand::rngs::StdRng::seed_from_u64(77);
+        let mut p = crate::paperwork::pdf::Paper::new(595., 842., false).unwrap();
+        p.text(50., 100., 12., [0.; 3], false, "Příliš žluťoučký kůň").unwrap();
+        let good = p.finish().unwrap();
+        for _ in 0..400 {
+            let mut bad = good.clone();
+            for _ in 0..rng.gen_range(1..12) {
+                let i = rng.gen_range(0..bad.len());
+                bad[i] = rng.r#gen();
+            }
+            if let Ok(doc) = Document::load_mem(&bad) {
+                for page in doc.get_pages().values() {
+                    let _ = text(&doc, *page);
+                }
+            }
+            let junk: String = (0..200).map(|_| *["<", ">", "[", "]", "beginbfrange", "endbfrange", "beginbfchar", "<0", "ž", "00ff", " ", "%", "\n"].get(rng.gen_range(0..13)).unwrap()).collect();
+            Font::default().unicode_map(&junk);
+        }
+    }
 }

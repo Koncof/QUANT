@@ -273,7 +273,7 @@ fn supported(t: &Tool) -> bool {
             | "sorter" | "disk" | "narration" | "wificam" | "clipboard" | "restore" | "translate"
             | "ocr" | "capture" | "clipping" | "screenshot" | "mixer" | "microphone" | "voice"
             | "wifimic" | "touchpad" | "second" | "speaker" | "clicker" | "display" | "uninstall"
-            | "limiter" | "netcheck" | "symbols" | "cover" | "pdfedit" | "textedit" | "dataedit" | "markdown"
+            | "limiter" | "netcheck" | "symbols" | "cover" | "pdfedit" | "textedit" | "dataedit" | "markdown" | "kit"
     )
 }
 
@@ -523,19 +523,7 @@ fn transform(id: &str, s: &str, m: &str, n: f64, en: bool) -> Option<String> {
                 d.to_rfc3339()
             )
         }
-        "units" => {
-            let units = ["B", "KB", "MB", "GB", "TB"];
-            let x = value()? * 1000_f64.powi(units.iter().position(|u| *u == m)? as i32);
-            if x < 0. {
-                return None;
-            }
-            units
-                .iter()
-                .enumerate()
-                .map(|(i, u)| format!("{} {u}", x / 1000_f64.powi(i as i32)))
-                .collect::<Vec<_>>()
-                .join("\n")
-        }
+        "units" => quant::calculate::data_sizes(value()?, m, en)?,
         "percent" => {
             let x = value()?;
             let y = x * n / 100.;
@@ -664,6 +652,10 @@ enum Category {
     Online,
     Media,
     Images,
+    Documents,
+    Calculations,
+    Developers,
+    Files,
     Other,
     Favorites,
 }
@@ -895,6 +887,7 @@ struct LinuxApp {
     text_edit: quant::text_edit::Panel,
     data_edit: quant::data_edit::Panel,
     markdown: quant::markdown::Panel,
+    kit: quant::kit::Kit,
     symbols: crate::symbols::Panel,
     hub: screen::Hub,
     shot: screen::Shot,
@@ -956,6 +949,7 @@ impl LinuxApp {
             text_edit: Default::default(),
             data_edit: Default::default(),
             markdown: Default::default(),
+            kit: Default::default(),
             symbols: Default::default(),
             hub,
             shot: screen::Shot::default(),
@@ -1243,6 +1237,18 @@ impl LinuxApp {
         }
     }
 
+    /// Opens the tool with one action already chosen.
+    fn open_action(&mut self, found: &'static quant::kit::Found) {
+        self.open(found.tool);
+        match found.tool {
+            "pdfedit" => self.pdf_edit.choose(found.index),
+            "textedit" => self.text_edit.choose(found.index),
+            "dataedit" => self.data_edit.choose(found.index),
+            "markdown" => self.markdown.choose(found.index),
+            _ => self.kit.open(found),
+        }
+    }
+
     fn tool_grid(&mut self, ui: &mut Ui) {
         let en = self.p.en;
         ui.horizontal(|ui| {
@@ -1291,6 +1297,16 @@ impl LinuxApp {
             })
             .collect();
         shown.sort_by_key(|&i| rank(&self.items[i].id));
+        if searching && self.category != Category::Favorites {
+            let title = |id: &str| self.items.iter().find(|t| t.id == id).map(|t| t.title.clone());
+            if let Some(found) = quant::kit::hits(ui, en, ACCENT, &self.search, title) {
+                self.open_action(found);
+                return;
+            }
+            if shown.is_empty() && !quant::kit::find(&self.search).is_empty() {
+                return;
+            }
+        }
         if shown.is_empty() {
             ui.add_space(70.);
             ui.vertical_centered(|ui| {
@@ -1341,6 +1357,10 @@ impl LinuxApp {
             (Category::Online, "Online", "Online"),
             (Category::Media, "Média", "Media"),
             (Category::Images, "Obrázky", "Images"),
+            (Category::Documents, "Dokumenty", "Documents"),
+            (Category::Calculations, "Výpočty", "Numbers"),
+            (Category::Developers, "Vývoj", "Code"),
+            (Category::Files, "Soubory", "Files"),
             (Category::Other, "Další", "Other"),
         ];
         let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 40.), Sense::hover());
@@ -1370,13 +1390,12 @@ impl LinuxApp {
             } else {
                 MUTED
             };
-            ui.painter().text(
-                tab.center(),
-                Align2::CENTER_CENTER,
-                tr(en, cs, es),
-                FontId::new(14., egui::FontFamily::Name("bold".into())),
-                col,
-            );
+            // The letters shrink in a narrow window rather than run into each other.
+            let font = |size| FontId::new(size, egui::FontFamily::Name("bold".into()));
+            let label = tr(en, cs, es);
+            let long = ui.painter().layout_no_wrap(label.into(), font(14.), col).size().x;
+            let size = 14. * ((w - 8.) / long).min(1.);
+            ui.painter().text(tab.center(), Align2::CENTER_CENTER, label, font(size), col);
             if resp.clicked() {
                 self.category = category;
             }
@@ -1389,6 +1408,10 @@ impl LinuxApp {
             Category::Media => t.category == "media",
             Category::Online => t.category == "online",
             Category::Images => t.category == "images",
+            Category::Documents => t.category == "docs",
+            Category::Calculations => t.category == "calc",
+            Category::Developers => t.category == "dev",
+            Category::Files => t.category == "files",
             Category::Other => t.category == "other",
             Category::Favorites => self.p.favs.contains(&t.id),
         }
@@ -1682,6 +1705,7 @@ impl LinuxApp {
                 let text = RichText::new(label).color(BG).family(bold_family());
                 ui.add(Button::new(text).fill(ACCENT)).clicked()
             }),
+            "kit" => self.kit.ui(ui, en, ACCENT, &self.p.folder, &t.id),
             "markdown" => self.markdown.ui(ui, en, ACCENT, &self.p.folder),
             "dataedit" => self.data_edit.ui(ui, en, ACCENT, &self.p.folder),
             "textedit" => self.text_edit.ui(ui, en, ACCENT, &self.p.folder),
@@ -2175,7 +2199,7 @@ impl LinuxApp {
             "case" => "ABC abc Abc",
             "json" => "Pretty Minify",
             "lines" => "Unique Trim Sort",
-            "units" => "MB B KB GB TB",
+            "units" => "MB B KB GB TB KiB MiB GiB TiB bit",
             "b64" | "urlencode" => "Encode Decode",
             "password" => "ABC123! ABC123",
             _ => "",
@@ -3646,7 +3670,7 @@ mod tests {
         let en = catalog(true);
         let cs = catalog(false);
         assert_eq!(en.len(), cs.len());
-        assert_eq!(cs.len(), 107);
+        assert_eq!(cs.len(), 121);
         let icons: HashMap<String, String> =
             serde_json::from_str(include_str!("../ui/icons.json")).unwrap();
         for t in &en {
@@ -3881,11 +3905,44 @@ mod tests {
     }
 
     #[test]
+    fn search_opens_an_action() {
+        let ctx = Context::default();
+        let mut app = LinuxApp::create(&ctx);
+        app.p.en = false;
+        app.last = app.p.clone();
+        app.reload_catalog();
+        app.search = "odečíst dph".into();
+        click_label(&ctx, &mut app, "Odečíst DPH", 200.);
+        assert_eq!(app.selected_id, "finance");
+        for found in quant::kit::actions() {
+            app.close_tool();
+            app.open_action(found);
+            assert_eq!(app.selected_id, found.tool);
+            let out = ctx.run(Default::default(), |ctx| app.paint(ctx));
+            let name = found.name[0];
+            let shown = out.shapes.iter().any(|s| matches!(&s.shape, egui::epaint::Shape::Text(t) if t.galley.text() == name));
+            // A tool with a single action does not repeat its name.
+            assert!(shown || quant::kit::actions().filter(|f| f.tool == found.tool).count() == 1, "{} {name}", found.tool);
+        }
+    }
+
+    #[test]
+    fn every_category_has_tools() {
+        let known = ["online", "media", "images", "docs", "calc", "dev", "files", "other"];
+        for t in catalog(true) {
+            assert!(known.contains(&t.category.as_str()), "{} {}", t.id, t.category);
+        }
+        for c in known {
+            assert!(catalog(false).iter().filter(|t| t.category == c).count() >= 5, "{c}");
+        }
+    }
+
+    #[test]
     fn every_catalog_tool_is_available() {
         let en = catalog(true);
         let missing: Vec<_> = en.iter().filter(|t| !supported(t)).map(|t| &t.id).collect();
         assert!(missing.is_empty(), "{missing:?}");
-        assert_eq!(en.len(), 107);
+        assert_eq!(en.len(), 121);
     }
 
     #[test]

@@ -1134,6 +1134,10 @@ impl App {
                     "Online",
                     tr(en, "Média", "Media"),
                     tr(en, "Obrázky", "Images"),
+                    tr(en, "Dokumenty", "Documents"),
+                    tr(en, "Výpočty", "Numbers"),
+                    tr(en, "Vývoj", "Code"),
+                    tr(en, "Soubory", "Files"),
                     tr(en, "Další", "Other"),
                 ],
             ) {
@@ -1153,11 +1157,6 @@ impl App {
                 ("twitter", "X (Twitter)"),
             ],
             2 => &[("video", "Video"), ("audio", tr(en, "Zvuk", "Audio"))],
-            4 => &[
-                ("utils", tr(en, "Pomůcky", "Utilities")),
-                ("text", "Text"),
-                ("time", tr(en, "Čas a los", "Time & draw")),
-            ],
             _ => &[],
         };
         let online = cats && self.p.category == 1;
@@ -1173,7 +1172,7 @@ impl App {
             ui.add_space(if small { 3. } else { 10. });
         }
         let q = fold(&self.search);
-        let cat = ["all", "online", "media", "images", "other"]
+        let cat = ["all", "online", "media", "images", "docs", "calc", "dev", "files", "other"]
             .get(self.p.category)
             .copied()
             .unwrap_or("all");
@@ -1186,6 +1185,22 @@ impl App {
                 true
             }
         });
+        if self.searching && !fav {
+            let title = |id: &str| self.items.iter().find(|t| t["id"] == id).and_then(|t| t["title"].as_str()).map(str::to_owned);
+            if let Some(found) = quant::kit::hits(ui, en, green(), &self.search, title)
+                && let Some(i) = self.items.iter().position(|t| t["id"] == found.tool)
+            {
+                self.open_tool(i);
+                match found.tool {
+                    "pdfedit" => self.pdf_edit.choose(found.index),
+                    "textedit" => self.text_edit.choose(found.index),
+                    "dataedit" => self.data_edit.choose(found.index),
+                    "markdown" => self.markdown.choose(found.index),
+                    _ => self.kit.open(found),
+                }
+                return;
+            }
+        }
         let key = (cat, fav, self.searching, self.p.group);
         scroll(
             ui,

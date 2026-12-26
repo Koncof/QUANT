@@ -416,7 +416,8 @@
     "action": "Vytvořit QR kód",
     "tags": "qr code generator generátor",
     "group": "utils",
-    "category": "other"
+    "category": "other",
+    "disabled": true
   },
   {
     "id": "speed",
@@ -844,7 +845,7 @@
     "tags": "Počet slov Word count Znaky, slova a řádky Characters, words, lines count",
     "type": "quick",
     "group": "text",
-    "category": "other"
+    "category": "docs"
   },
   {
     "id": "case",
@@ -853,7 +854,7 @@
     "tags": "Velikost písmen Letter case Malá a velká písmena Upper and lower case case",
     "type": "quick",
     "group": "text",
-    "category": "other"
+    "category": "docs"
   },
   {
     "id": "lines",
@@ -862,7 +863,7 @@
     "tags": "uklidit řádky Uklidit řádky Clean lines Duplicity, mezery a řazení Trim, deduplicate, sort lines",
     "type": "quick",
     "group": "text",
-    "category": "other"
+    "category": "docs"
   },
   {
     "id": "json",
@@ -871,7 +872,7 @@
     "tags": "Formát JSON JSON formatter Odsadit nebo zmenšit Pretty print or minify json",
     "type": "quick",
     "group": "text",
-    "category": "other"
+    "category": "dev"
   },
   {
     "id": "b64",
@@ -880,7 +881,7 @@
     "tags": "Base64 Base64 Kódování textu UTF-8 UTF-8 text conversion b64",
     "type": "quick",
     "group": "text",
-    "category": "other"
+    "category": "dev"
   },
   {
     "id": "urlencode",
@@ -889,7 +890,7 @@
     "tags": "Kódování URL URL encoding Text pro adresu odkazu Escape or decode text urlencode",
     "type": "quick",
     "group": "text",
-    "category": "other"
+    "category": "dev"
   },
   {
     "id": "password",
@@ -907,7 +908,7 @@
     "tags": "Generátor UUID UUID generator Náhodné identifikátory Random identifiers uuid",
     "type": "quick",
     "group": "utils",
-    "category": "other"
+    "category": "dev"
   },
   {
     "id": "color",
@@ -925,7 +926,7 @@
     "tags": "Unixový čas Unix time Časová značka a datum Timestamp and date epoch",
     "type": "quick",
     "group": "utils",
-    "category": "other"
+    "category": "calc"
   },
   {
     "id": "units",
@@ -934,7 +935,7 @@
     "tags": "Velikost dat Data size B, KB, MB, GB a TB B, KB, MB, GB and TB units",
     "type": "quick",
     "group": "utils",
-    "category": "other"
+    "category": "calc"
   },
   {
     "id": "percent",
@@ -943,7 +944,7 @@
     "tags": "Procenta Percentages Sleva a navýšení Discount and increase percent",
     "type": "quick",
     "group": "utils",
-    "category": "other"
+    "category": "calc"
   },
   {
     "id": "watch",
@@ -952,7 +953,7 @@
     "tags": "Stopky Stopwatch Měření času a kol Track time and laps watch",
     "type": "quick",
     "group": "time",
-    "category": "other"
+    "category": "calc"
   },
   {
     "id": "countdown",
@@ -961,7 +962,7 @@
     "tags": "Minutka Countdown Tichý odpočet Silent timer countdown",
     "type": "quick",
     "group": "time",
-    "category": "other"
+    "category": "calc"
   },
   {
     "id": "draw",
@@ -970,7 +971,7 @@
     "tags": "Losování Random picker Výběr ze seznamu Pick from a list draw",
     "type": "quick",
     "group": "time",
-    "category": "other"
+    "category": "calc"
   },
   {
     "id": "display",
@@ -1006,7 +1007,7 @@
     "type": "phone",
     "tags": "přenos s telefonem mobil telefon sdileni soubory phone iphone android ios wifi share files transfer lan qr upload download",
     "group": "utils",
-    "category": "other"
+    "category": "files"
   },
   {
     "id": "filelink",
@@ -1015,7 +1016,7 @@
     "type": "share",
     "tags": "sdilet poslat soubor odkaz link file big upload download share transfer internet piping",
     "group": "utils",
-    "category": "other"
+    "category": "files"
   },
   {
     "id": "sorter",
@@ -1024,7 +1025,7 @@
     "type": "sorter",
     "tags": "auto sorter sort files plochu plocha organizace automaticke trideni fotky slozky hry soubory desktop organize organiser cleanup rules photos games",
     "group": "utils",
-    "category": "other"
+    "category": "files"
   },
   {
     "id": "clipping",
@@ -1096,7 +1097,7 @@
     "type": "ocr",
     "tags": "live ocr ocr screenshot snimek text kopirovat",
     "group": "text",
-    "category": "other"
+    "category": "docs"
   },
   {
     "id": "speaker",
@@ -1114,7 +1115,7 @@
     "type": "translate",
     "tags": "živý překladač ocr live screen chat language translate translator preklad prekladac jazyk screenshot hra area",
     "group": "text",
-    "category": "other"
+    "category": "docs"
   },
   {
     "id": "disk",
@@ -1123,7 +1124,7 @@
     "type": "disk",
     "tags": "disk treemap space storage spacemonger uninstall programy odinstalovat velikost soubory cleanup misto",
     "group": "utils",
-    "category": "other"
+    "category": "files"
   },
   {
     "id": "uninstall",
@@ -1132,7 +1133,7 @@
     "type": "uninstall",
     "tags": "disk treemap space storage spacemonger uninstall programy odinstalovat velikost soubory cleanup misto",
     "group": "utils",
-    "category": "other"
+    "category": "files"
   },
   {
     "id": "narration",
@@ -1279,7 +1280,7 @@
     "tags": "crop tiktok shorts reels výřez instagram"
   },
   {
-    "category": "other",
+    "category": "files",
     "group": "utils",
     "id": "duplicate",
     "type": "duplicate",
@@ -1288,7 +1289,7 @@
     "tags": "duplicity úložiště kopie duplicates disk"
   },
   {
-    "category": "other",
+    "category": "files",
     "group": "utils",
     "id": "restore",
     "type": "restore",
@@ -1444,7 +1445,7 @@
     "type": "file",
     "tags": "word excel docx xlsx pdf převod komprese obrázek stránky png jpg ocr sken text dokument",
     "group": "utils",
-    "category": "other",
+    "category": "docs",
     "opt": "to-pdf",
     "action": "Spustit",
     "hint": "Word a Excel potřebují LibreOffice, zmenšení PDF potřebuje Ghostscript. Obojí je zdarma.",
@@ -1475,7 +1476,7 @@
     "type": "pdfedit",
     "tags": "pdf spojit sloučit rozdělit stránky brožura záhlaví zápatí okraje oříznout podpis logo metadata přílohy text vytáhnout velikost a4 vybrat smazat pořadí otočit číslování čísla vodoznak heslo zamknout odemknout obrázky merge split rotate watermark password",
     "group": "utils",
-    "category": "other"
+    "category": "docs"
   },
   {
     "id": "textedit",
@@ -1484,7 +1485,7 @@
     "type": "textedit",
     "tags": "text najít nahradit vytáhnout emaily e-maily odkazy telefony čísla hashtagy porovnat rozdíl diff mezery diakritika háčky čárky html řádky zamíchat očíslovat zalomit camelcase snake slug morseovka rot13 šifra caesar vigenere braille ozdobné písmo tučné lorem ipsum rozbor slova regex replace extract",
     "group": "text",
-    "category": "other"
+    "category": "docs"
   },
   {
     "id": "dataedit",
@@ -1493,7 +1494,7 @@
     "type": "dataedit",
     "tags": "csv tsv json yaml sql markdown html typescript schema tabulka tabulky excel data převod seřadit filtrovat sloupce řádky duplicity statistika průměr medián klíče zploštit cesta jsonpath porovnat zkontrolovat zkušební mock convert sort filter",
     "group": "text",
-    "category": "other"
+    "category": "docs"
   },
   {
     "id": "markdown",
@@ -1502,6 +1503,141 @@
     "type": "markdown",
     "tags": "markdown md náhled html převod obsah nadpisy odkazy srovnat formátovat readme github dokumentace preview convert",
     "group": "text",
-    "category": "other"
+    "category": "docs"
+  },
+  {
+    "id": "invoices",
+    "title": "Faktury a doklady",
+    "sub": "Faktura, nabídka, dodací list",
+    "type": "kit",
+    "tags": "faktura doklad účtenka dph qr platba objednávka dobropis invoice receipt vat",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "paperwork",
+    "title": "Dopisy, vizitky, IBAN",
+    "sub": "Životopis, štítky a kontrola čísel",
+    "type": "kit",
+    "tags": "životopis cv dopis vizitka štítky ičo dič iban letter card labels",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "finance",
+    "title": "Finance",
+    "sub": "Půjčky, DPH, spoření a mzda",
+    "type": "kit",
+    "tags": "půjčka hypotéka dph úrok marže mzda loan vat interest money peníze",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "convertunits",
+    "title": "Převod jednotek",
+    "sub": "Délka, váha, teplota, boty, soustavy",
+    "type": "kit",
+    "tags": "délka hmotnost teplota objem rychlost jednotky míry convert",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "dates",
+    "title": "Datum a čas",
+    "sub": "Rozdíl dnů, věk, pracovní dny, směny",
+    "type": "kit",
+    "tags": "datum dny věk svátky týden docházka date age week",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "maths",
+    "title": "Matematika",
+    "sub": "Kalkulačka, rovnice, tvary, statistika",
+    "type": "kit",
+    "tags": "kalkulačka zlomky trojčlenka rovnice trojúhelník calculator math",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "body",
+    "title": "Zdraví a pohyb",
+    "sub": "BMI, energie, spánek a tempo běhu",
+    "type": "kit",
+    "tags": "bmi kalorie spánek běh zdraví sport health sleep",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "chance",
+    "title": "Kostky, mince a týmy",
+    "sub": "Náhodná čísla a rozdělení lidí",
+    "type": "kit",
+    "tags": "kostka mince náhoda losování týmy random dice coin",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "statistics",
+    "title": "Statistika",
+    "sub": "Regrese, kvartily, vážený průměr",
+    "type": "kit",
+    "tags": "průměr medián percentil regrese normální mean",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "charts",
+    "title": "Grafy",
+    "sub": "Sloupce, čáry, koláč a histogram",
+    "type": "kit",
+    "tags": "graf sloupcový koláčový čárový histogram chart png svg",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "zones",
+    "title": "Časová pásma a odpočet",
+    "sub": "Světový čas, kalendář, ICS, pomodoro",
+    "type": "kit",
+    "tags": "pásmo světový čas schůzka kalendář pomodoro odpočet timezone calendar",
+    "group": "utils",
+    "category": "calc"
+  },
+  {
+    "id": "planning",
+    "title": "Plány a rozpočet",
+    "sub": "Harmonogram, SWOT, Canvas, cash flow",
+    "type": "kit",
+    "tags": "gantt swot canvas rozpočet projekt jmění plan budget",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "tables",
+    "title": "Spojení a souhrny tabulek",
+    "sub": "Pivot, spojení, rozdíly, náhodný výběr",
+    "type": "kit",
+    "tags": "csv pivot spojit svyhledat rozdíl tabulka kontingenční join",
+    "group": "time",
+    "category": "docs"
+  },
+  {
+    "id": "formats",
+    "title": "XML, TOML, INI, GPX",
+    "sub": "Převody dat mezi formáty",
+    "type": "kit",
+    "tags": "xml toml ini env ndjson json5 gpx kml xpath převod convert",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "sizes",
+    "title": "Rozměry a tisk obrázků",
+    "sub": "Poměr stran, DPI, sítě a zakrytá místa",
+    "type": "kit",
+    "tags": "rozlišení dpi poměr stran instagram velikost aspect ratio",
+    "group": "photo",
+    "category": "images"
   }
 ]

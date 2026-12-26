@@ -38,6 +38,44 @@ sha2="0.10"
 rcgen="0.13"
 regex="1"
 pulldown-cmark={version="0.13",default-features=false,features=["html"]}
+unicode-segmentation="1.14"
+chrono-tz="0.10.4"
+zip={version="2.6.1",default-features=false,features=["deflate","aes-crypto"]}
+mailparse="0.19"
+cfb="0.17"
+toml="1"
+json5="1"
+roxmltree="0.20"
+cpal="0.18"
+taffy = { version = "0.17", default-features = false, features = ["std", "taffy_tree", "grid", "flexbox", "block_layout"] }
+svgtypes="0.15"
+sxd-document="0.3"
+sxd-xpath="0.4"
+calamine={version="0.30",features=["dates"]}
+sha1_smol="1"
+subtle="2"
+semver="1"
+shlex="2"
+http="1"
+idna="1"
+argon2 = "0.5"
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+md-5 = "0.10"
+sha1 = "0.10"
+blake2 = "0.10"
+crc32fast = "1"
+zeroize = { version = "1", features = ["derive"] }
+ed25519-dalek = { version = "2", features = ["rand_core", "pkcs8", "pem"] }
+rsa = { version = "0.9", features = ["pem"] }
+ssh-key = { version = "0.6", features = ["ed25519", "rsa", "alloc", "rand_core", "getrandom"] }
+x509-parser = { version = "0.17", features = ["verify"] }
+rqrr = "0.11"
+barcoders = { version = "2", default-features = false }
+bcrypt = "0.19"
+flate2 = "1"
+hmac = "0.12"
+oxc = { version = "0.164", default-features = false, features = ["codegen", "minifier", "semantic", "transformer"] }
 encoding_rs="0.8"
 serde_yaml_ng="0.10"
 unicode-normalization="0.1"
@@ -52,13 +90,13 @@ ort = { version = "=2.0.0-rc.15", default-features = false, features = ["load-dy
 qrcode = { version = "0.14", default-features = false }
 tempfile = "3"
 lopdf = { version = "0.48.0", default-features = false }
+hayro = "0.10.0"
 
 [target.'cfg(windows)'.dependencies]
-taffy = { version = "0.17", default-features = false, features = ["std", "taffy_tree", "grid", "flexbox"] }
 raw-window-handle="0.6"
 tray-icon = {version="0.27",default-features=false}
 global-hotkey="0.8"
-windows = { version = "0.62", features = ["Media_Ocr","Data_Pdf","Storage","Graphics_Imaging","Storage_Streams","Globalization","Foundation","Foundation_Collections","Win32_UI_Shell","Win32_System_Com","Win32_NetworkManagement_WindowsFirewall","Win32_System_Variant","Win32_System_Com_StructuredStorage","Win32_Media_MediaFoundation","Win32_Media_Audio","Win32_Media_Audio_Endpoints","Win32_Media_KernelStreaming"] }
+windows = { version = "0.62", features = ["Media_Ocr","Media_SpeechSynthesis","Media_Core","Data_Pdf","Storage","Graphics_Imaging","Storage_Streams","Globalization","Foundation","Foundation_Collections","Win32_UI_Shell","Win32_System_Com","Win32_NetworkManagement_WindowsFirewall","Win32_System_Variant","Win32_System_Com_StructuredStorage","Win32_Media_MediaFoundation","Win32_Media_Audio","Win32_Media_Audio_Endpoints","Win32_Media_KernelStreaming"] }
 wasapi = "0.28"
 windows-sys = { version = "0.61", features=["Win32_System_DataExchange","Win32_System_Memory","Win32_Storage_FileSystem","Win32_UI_Shell_Common","Win32_Graphics_Dwm","Win32_Graphics_Gdi","Win32_UI_WindowsAndMessaging","Win32_Foundation","Win32_System_JobObjects","Win32_System_Threading","Win32_System_Diagnostics_ToolHelp","Win32_Security","Win32_System_Registry","Win32_UI_Shell","Win32_UI_Input_KeyboardAndMouse","Win32_UI_ColorSystem","Win32_UI_HiDpi","Win32_System_SystemInformation","Win32_System_LibraryLoader"] }
 
@@ -67,7 +105,6 @@ arboard={version="3.7",default-features=false,features=["image-data","wayland-da
 wayland-client = "0.31"
 wayland-protocols-wlr = { version = "0.3", features = ["client"] }
 x11rb = { version = "0.13", features = ["randr"] }
-cpal = "0.18"
 libc = "0.2"
 zbus = "5"
 
