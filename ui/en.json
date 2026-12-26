@@ -1632,6 +1632,87 @@
     "category": "dev"
   },
   {
+    "id": "network",
+    "title": "Networks and HTTP",
+    "sub": "Subnets, ports, headers, codes",
+    "type": "kit",
+    "tags": "ip cidr maska port http stav mime user-agent subnet status",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "regex",
+    "title": "Regular expressions",
+    "sub": "Test, extract and split text",
+    "type": "kit",
+    "tags": "regex regexp výraz shoda match pattern",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "encoding",
+    "title": "Encoding and tokens",
+    "sub": "Base32, HEX, entities, JWT and TOTP",
+    "type": "kit",
+    "tags": "base32 base58 hex binárně unicode punycode jwt totp ascii encode decode",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "webdev",
+    "title": "Links and web",
+    "sub": "URL, UTM, cURL, robots and sitemap",
+    "type": "kit",
+    "tags": "url utm curl meta robots sitemap odkaz link seo",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "codefmt",
+    "title": "Code formatter",
+    "sub": "HTML, XML, CSS and SQL",
+    "type": "kit",
+    "tags": "html xml css sql formátovat zmenšit minify pretty",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "devops",
+    "title": "Git, cron and Docker",
+    "sub": "Commits, versions, permissions, schedules",
+    "type": "kit",
+    "tags": "git cron docker compose chmod semver gitignore commit",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "colours",
+    "title": "Colours and palettes",
+    "sub": "Conversion, mixing, colour blindness",
+    "type": "kit",
+    "tags": "barva hex rgb hsl oklch paleta míchání color palette",
+    "group": "photo",
+    "category": "images"
+  },
+  {
+    "id": "css",
+    "title": "CSS looks",
+    "sub": "Shadows, gradients, shapes and sizes",
+    "type": "kit",
+    "tags": "css stín přechod sklo tlačítko mřížka clamp svg shadow gradient grid",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "writing",
+    "title": "Emoji, typing and banners",
+    "sub": "Word cloud, ASCII, Cyrillic, emails",
+    "type": "kit",
+    "tags": "emoji wpm rychlost psaní oblak slov ascii azbuka typing",
+    "group": "time",
+    "category": "docs"
+  },
+  {
     "id": "sizes",
     "title": "Picture sizes and print",
     "sub": "Aspect ratio, DPI, networks, covered parts",

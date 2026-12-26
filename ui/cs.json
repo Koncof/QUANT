@@ -1632,6 +1632,87 @@
     "category": "dev"
   },
   {
+    "id": "network",
+    "title": "Sítě a HTTP",
+    "sub": "Podsítě, porty, hlavičky, kódy",
+    "type": "kit",
+    "tags": "ip cidr maska port http stav mime user-agent subnet status",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "regex",
+    "title": "Regulární výrazy",
+    "sub": "Zkoušení, vytažení a rozdělení textu",
+    "type": "kit",
+    "tags": "regex regexp výraz shoda match pattern",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "encoding",
+    "title": "Kódování a tokeny",
+    "sub": "Base32, HEX, entity, JWT a TOTP",
+    "type": "kit",
+    "tags": "base32 base58 hex binárně unicode punycode jwt totp ascii encode decode",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "webdev",
+    "title": "Odkazy a web",
+    "sub": "URL, UTM, cURL, robots a sitemap",
+    "type": "kit",
+    "tags": "url utm curl meta robots sitemap odkaz link seo",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "codefmt",
+    "title": "Formát kódu",
+    "sub": "HTML, XML, CSS a SQL",
+    "type": "kit",
+    "tags": "html xml css sql formátovat zmenšit minify pretty",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "devops",
+    "title": "Git, cron a Docker",
+    "sub": "Commity, verze, práva a plány",
+    "type": "kit",
+    "tags": "git cron docker compose chmod semver gitignore commit",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "colours",
+    "title": "Barvy a palety",
+    "sub": "Převody, míchání a barvoslepost",
+    "type": "kit",
+    "tags": "barva hex rgb hsl oklch paleta míchání color palette",
+    "group": "photo",
+    "category": "images"
+  },
+  {
+    "id": "css",
+    "title": "Vzhled v CSS",
+    "sub": "Stíny, přechody, tvary a rozměry",
+    "type": "kit",
+    "tags": "css stín přechod sklo tlačítko mřížka clamp svg shadow gradient grid",
+    "group": "text",
+    "category": "dev"
+  },
+  {
+    "id": "writing",
+    "title": "Emoji, psaní a nápisy",
+    "sub": "Oblak slov, ASCII, azbuka, e-maily",
+    "type": "kit",
+    "tags": "emoji wpm rychlost psaní oblak slov ascii azbuka typing",
+    "group": "time",
+    "category": "docs"
+  },
+  {
     "id": "sizes",
     "title": "Rozměry a tisk obrázků",
     "sub": "Poměr stran, DPI, sítě a zakrytá místa",

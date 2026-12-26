@@ -1,6 +1,8 @@
 pub mod clock_tools;
 pub mod data_plus;
 pub mod paperwork;
+pub mod css_design;
+pub mod code_tools;
 pub mod calculate;
 pub mod workshop;
 mod split;
@@ -11,6 +13,8 @@ pub mod extras;
 pub mod form;
 pub mod kit;
 pub mod calc_plus;
+pub mod code_plus;
+pub mod design_plus;
 pub mod pdf_text;
 pub mod mega;
 pub mod markdown;
