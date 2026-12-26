@@ -32,6 +32,9 @@ pub(super) fn mock() -> App {
         limiter: Default::default(),
         netcheck: Default::default(),
         pdf_edit: Default::default(),
+        text_edit: Default::default(),
+        data_edit: Default::default(),
+        markdown: Default::default(),
         tool: Default::default(),
         tabs: Default::default(),
         busy: false,
@@ -77,7 +80,7 @@ fn screens() {
     for en in [false, true] {
         a.p.en = en;
         a.items = catalog(en);
-        assert_eq!(a.items.len(), 104);
+        assert_eq!(a.items.len(), 107);
         for id in ["island", "portal", "deck", "pulse", "pocket"] {
             assert!(!a.items.iter().any(|t| t["id"] == id));
         }
@@ -288,6 +291,9 @@ fn preview() {
             ("netrun", 0),
             ("paper", 0),
             ("pdfedit", 0),
+            ("textedit", 0),
+            ("dataedit", 0),
+            ("markdown", 0),
             ("downloads", 0),
             ("hello", 0),
             ("updated", 0),
@@ -360,7 +366,7 @@ fn preview() {
                     | "narration"
                     | "instagramvideo"
                     | "instagramaudio"
-                    | "fit" | "voicesplit" | "reframe" | "duplicate" | "restore" | "limiter" | "downloads" | "netcheck" | "netrun" | "paper" | "symbols" | "cover" | "pdfedit"
+                    | "fit" | "voicesplit" | "reframe" | "duplicate" | "restore" | "limiter" | "downloads" | "netcheck" | "netrun" | "paper" | "symbols" | "cover" | "pdfedit" | "textedit" | "dataedit" | "markdown"
                     | "wifimic"
                     | "wificam"
                     | "touchpad"
@@ -445,6 +451,9 @@ fn preview() {
                 "symbols" => 101,
                 "cover" => 102,
                 "pdfedit" => 103,
+                "textedit" => 104,
+                "dataedit" => 105,
+                "markdown" => 106,
                 "wifimic" => 73,
                 "wificam" => 74,
                 "touchpad" => 75,

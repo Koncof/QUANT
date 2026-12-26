@@ -1473,8 +1473,35 @@
     "title": "Úprava PDF",
     "sub": "Spojit, rozdělit, otočit, zamknout",
     "type": "pdfedit",
-    "tags": "pdf spojit sloučit rozdělit stránky vybrat smazat pořadí otočit číslování čísla vodoznak heslo zamknout odemknout obrázky merge split rotate watermark password",
+    "tags": "pdf spojit sloučit rozdělit stránky brožura záhlaví zápatí okraje oříznout podpis logo metadata přílohy text vytáhnout velikost a4 vybrat smazat pořadí otočit číslování čísla vodoznak heslo zamknout odemknout obrázky merge split rotate watermark password",
     "group": "utils",
+    "category": "other"
+  },
+  {
+    "id": "textedit",
+    "title": "Úprava textu",
+    "sub": "Nahradit, vytáhnout, vyčistit, porovnat",
+    "type": "textedit",
+    "tags": "text najít nahradit vytáhnout emaily e-maily odkazy telefony čísla hashtagy porovnat rozdíl diff mezery diakritika háčky čárky html řádky zamíchat očíslovat zalomit camelcase snake slug morseovka rot13 šifra caesar vigenere braille ozdobné písmo tučné lorem ipsum rozbor slova regex replace extract",
+    "group": "text",
+    "category": "other"
+  },
+  {
+    "id": "dataedit",
+    "title": "Tabulky a JSON",
+    "sub": "Převést, seřadit, filtrovat, porovnat",
+    "type": "dataedit",
+    "tags": "csv tsv json yaml sql markdown html typescript schema tabulka tabulky excel data převod seřadit filtrovat sloupce řádky duplicity statistika průměr medián klíče zploštit cesta jsonpath porovnat zkontrolovat zkušební mock convert sort filter",
+    "group": "text",
+    "category": "other"
+  },
+  {
+    "id": "markdown",
+    "title": "Markdown",
+    "sub": "Náhled, HTML, obsah a srovnání",
+    "type": "markdown",
+    "tags": "markdown md náhled html převod obsah nadpisy odkazy srovnat formátovat readme github dokumentace preview convert",
+    "group": "text",
     "category": "other"
   }
 ]

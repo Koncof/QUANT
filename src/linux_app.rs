@@ -273,7 +273,7 @@ fn supported(t: &Tool) -> bool {
             | "sorter" | "disk" | "narration" | "wificam" | "clipboard" | "restore" | "translate"
             | "ocr" | "capture" | "clipping" | "screenshot" | "mixer" | "microphone" | "voice"
             | "wifimic" | "touchpad" | "second" | "speaker" | "clicker" | "display" | "uninstall"
-            | "limiter" | "netcheck" | "symbols" | "cover" | "pdfedit"
+            | "limiter" | "netcheck" | "symbols" | "cover" | "pdfedit" | "textedit" | "dataedit" | "markdown"
     )
 }
 
@@ -892,6 +892,9 @@ struct LinuxApp {
     limiter: limiter::Panel,
     netcheck: quant::netcheck::Test,
     pdf_edit: quant::pdf_edit::Panel,
+    text_edit: quant::text_edit::Panel,
+    data_edit: quant::data_edit::Panel,
+    markdown: quant::markdown::Panel,
     symbols: crate::symbols::Panel,
     hub: screen::Hub,
     shot: screen::Shot,
@@ -950,6 +953,9 @@ impl LinuxApp {
             limiter: limiter::Panel::default(),
             netcheck: Default::default(),
             pdf_edit: Default::default(),
+            text_edit: Default::default(),
+            data_edit: Default::default(),
+            markdown: Default::default(),
             symbols: Default::default(),
             hub,
             shot: screen::Shot::default(),
@@ -1676,6 +1682,9 @@ impl LinuxApp {
                 let text = RichText::new(label).color(BG).family(bold_family());
                 ui.add(Button::new(text).fill(ACCENT)).clicked()
             }),
+            "markdown" => self.markdown.ui(ui, en, ACCENT, &self.p.folder),
+            "dataedit" => self.data_edit.ui(ui, en, ACCENT, &self.p.folder),
+            "textedit" => self.text_edit.ui(ui, en, ACCENT, &self.p.folder),
             "pdfedit" => self.pdf_edit.ui(ui, en, ACCENT, &self.p.folder, |ui, label| {
                 let text = RichText::new(label).color(BG).family(bold_family());
                 ui.add(Button::new(text).fill(ACCENT)).clicked()
@@ -3637,7 +3646,7 @@ mod tests {
         let en = catalog(true);
         let cs = catalog(false);
         assert_eq!(en.len(), cs.len());
-        assert_eq!(cs.len(), 104);
+        assert_eq!(cs.len(), 107);
         let icons: HashMap<String, String> =
             serde_json::from_str(include_str!("../ui/icons.json")).unwrap();
         for t in &en {
@@ -3876,7 +3885,7 @@ mod tests {
         let en = catalog(true);
         let missing: Vec<_> = en.iter().filter(|t| !supported(t)).map(|t| &t.id).collect();
         assert!(missing.is_empty(), "{missing:?}");
-        assert_eq!(en.len(), 104);
+        assert_eq!(en.len(), 107);
     }
 
     #[test]

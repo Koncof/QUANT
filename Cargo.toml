@@ -36,6 +36,11 @@ rand="0.8"
 rustfft="6.4"
 sha2="0.10"
 rcgen="0.13"
+regex="1"
+pulldown-cmark={version="0.13",default-features=false,features=["html"]}
+encoding_rs="0.8"
+serde_yaml_ng="0.10"
+unicode-normalization="0.1"
 ab_glyph = "0.2"
 
 rfd = { version = "0.18", default-features = false, features = ["common-controls-v6","xdg-portal"] }
@@ -47,10 +52,6 @@ ort = { version = "=2.0.0-rc.15", default-features = false, features = ["load-dy
 qrcode = { version = "0.14", default-features = false }
 tempfile = "3"
 lopdf = { version = "0.48.0", default-features = false }
-
-encoding_rs="0.8"
-
-unicode-normalization="0.1"
 
 [target.'cfg(windows)'.dependencies]
 taffy = { version = "0.17", default-features = false, features = ["std", "taffy_tree", "grid", "flexbox"] }

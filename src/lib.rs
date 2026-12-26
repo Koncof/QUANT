@@ -1,15 +1,20 @@
 pub mod workshop;
 mod split;
+pub mod data_edit;
 pub mod document;
 pub mod engine;
 pub mod extras;
 pub mod mega;
+pub mod markdown;
 pub mod netcheck;
 pub mod pdf_edit;
 pub mod pdf_text;
 mod pictures;
 pub mod system;
+pub mod text_edit;
 
+#[cfg(test)]
+mod review;
 #[cfg(test)]
 mod tests {
     use crate::engine::{Job, process};

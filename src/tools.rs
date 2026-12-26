@@ -1563,6 +1563,9 @@ impl App {
         }
         if ty == "netcheck" { return self.netcheck.ui(ui, en, layout::green(), primary); }
         if ty == "pdfedit" { return self.pdf_edit.ui(ui, en, layout::green(), &self.p.folder, primary); }
+        if ty == "markdown" { return self.markdown.ui(ui, en, layout::green(), &self.p.folder); }
+        if ty == "dataedit" { return self.data_edit.ui(ui, en, layout::green(), &self.p.folder); }
+        if ty == "textedit" { return self.text_edit.ui(ui, en, layout::green(), &self.p.folder); }
         if ty == "restore" { return self.restore_ui(ui); }
         if ty == "duplicate" { return self.duplicate_ui(ui); }
         if ty == "quick" {

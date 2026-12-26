@@ -6,6 +6,7 @@ The MIT license in the project root covers original QUANT code. Third-party comp
 
 - The modified copy of eframe 0.31.1 is in [vendor/eframe](https://github.com/noqter/QUANT/tree/main/vendor/eframe) with its [MIT notice](https://github.com/noqter/QUANT/blob/main/vendor/eframe/LICENSE-MIT).
 - NVIDIA's [NVENC API header](https://github.com/noqter/QUANT/blob/main/src/native/nvEncodeAPI.h) contains its permission notice at the top of the file.
+- Some rules and test cases of the text and table tools in [src/text_edit.rs](https://github.com/noqter/QUANT/blob/main/src/text_edit.rs) and [src/data_edit.rs](https://github.com/noqter/QUANT/blob/main/src/data_edit.rs) are based on [Open Jellykit](https://github.com/OpenJellyKit/openjellykit), Copyright (c) 2026 Open Jellykit contributors, used under the [MIT license](https://github.com/noqter/QUANT/blob/main/src/text_edit/LICENSE-OPEN-JELLYKIT).
 - [Cargo.lock](https://github.com/noqter/QUANT/blob/main/Cargo.lock) pins Rust dependencies. Run `cargo metadata --locked --format-version 1` for their declared licenses and upstream repositories.
 
 ## Runtime components

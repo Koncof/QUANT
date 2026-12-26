@@ -1473,8 +1473,35 @@
     "title": "Edit PDF",
     "sub": "Merge, split, rotate, lock",
     "type": "pdfedit",
-    "tags": "pdf merge combine join split extract delete reorder pages rotate numbers watermark password protect lock unlock pictures images spojit rozdělit otočit heslo",
+    "tags": "pdf merge combine join split extract booklet header footer margins crop signature logo metadata attachments text size a4 delete reorder pages rotate numbers watermark password protect lock unlock pictures images spojit rozdělit otočit heslo",
     "group": "utils",
+    "category": "other"
+  },
+  {
+    "id": "textedit",
+    "title": "Edit text",
+    "sub": "Replace, extract, clean, compare",
+    "type": "textedit",
+    "tags": "text find replace extract emails links phone numbers hashtags compare diff spaces accents diacritics html lines shuffle number wrap camelcase snake slug morse rot13 cipher caesar vigenere braille fancy bold script lorem ipsum statistics words regex najít nahradit porovnat",
+    "group": "text",
+    "category": "other"
+  },
+  {
+    "id": "dataedit",
+    "title": "Tables & JSON",
+    "sub": "Convert, sort, filter, compare",
+    "type": "dataedit",
+    "tags": "csv tsv json yaml sql markdown html typescript schema table excel data convert sort filter columns rows duplicates statistics mean median keys flatten path jsonpath compare validate check mock sample převod tabulka seřadit",
+    "group": "text",
+    "category": "other"
+  },
+  {
+    "id": "markdown",
+    "title": "Markdown",
+    "sub": "Preview, HTML, contents and tidying",
+    "type": "markdown",
+    "tags": "markdown md preview html convert contents headings links tidy format readme github documentation náhled převod",
+    "group": "text",
     "category": "other"
   }
 ]
